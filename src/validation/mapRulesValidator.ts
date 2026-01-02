@@ -1,4 +1,6 @@
+import { injectable } from 'tsyringe';
 import { CellType } from '../types/enums';
+import { IMapValidator } from './IMapValidator';
 
 const MapValidationRules = {
   allowedChars: [
@@ -39,53 +41,70 @@ const MapValidationRules = {
   requiredEndCount: 1,
 };
 
-export const validateMap = (map: string[][]): boolean => {
-  // Check if the map has the required number of start cells
-  const startCount = map.reduce(
-    (acc, row) => acc + row.filter((cell) => cell === CellType.Start).length,
-    0,
-  );
-
-  if (startCount < MapValidationRules.requiredStartCount) {
-    console.error(
-      `Error: Map must have at least ${MapValidationRules.requiredStartCount} start cells`,
-    );
-    return false;
-  }
-  if (startCount > MapValidationRules.requiredStartCount) {
-    console.error(
-      `Error: Map can have ${MapValidationRules.requiredStartCount} start cell(s)`,
-    );
-    return false;
+@injectable()
+export class MapValidator implements IMapValidator {
+  validateRules(map: string[][]): boolean {
+    if (!this.validateStartRule(map)) {
+      return false;
+    }
+    if (!this.validateEndRule(map)) {
+      return false;
+    }
+    if (!this.validateAllowedCharsRule(map)) {
+      return false;
+    }
+    return true;
   }
 
-  // Check if the map has the required number of end cells
-  const endCount = map.reduce(
-    (acc, row) => acc + row.filter((cell) => cell === CellType.End).length,
-    0,
-  );
-
-  if (endCount < MapValidationRules.requiredEndCount) {
-    console.error(
-      `Error: Map must have at least ${MapValidationRules.requiredEndCount} end cells`,
+  private validateStartRule(map: string[][]): boolean {
+    const startCount = map.reduce(
+      (acc, row) => acc + row.filter((cell) => cell === CellType.Start).length,
+      0,
     );
-    return false;
-  }
-  if (endCount > MapValidationRules.requiredEndCount) {
-    console.error(
-      `Error: Map can have ${MapValidationRules.requiredEndCount} end cell(s)`,
-    );
-    return false;
+    if (startCount < MapValidationRules.requiredStartCount) {
+      console.error(
+        `Error: Map must have at least ${MapValidationRules.requiredStartCount} start cells`,
+      );
+      return false;
+    }
+    if (startCount > MapValidationRules.requiredStartCount) {
+      console.error(
+        `Error: Map can have ${MapValidationRules.requiredStartCount} start cell(s)`,
+      );
+      return false;
+    }
+    return true;
   }
 
-  // Check if the map contains only allowed characters
-  if (
-    map.some((row) =>
-      row.some((cell) => !MapValidationRules.allowedChars.includes(cell)),
-    )
-  ) {
-    console.error(`Error: Map contains invalid characters`);
-    return false;
+  private validateEndRule(map: string[][]): boolean {
+    const endCount = map.reduce(
+      (acc, row) => acc + row.filter((cell) => cell === CellType.End).length,
+      0,
+    );
+    if (endCount < MapValidationRules.requiredEndCount) {
+      console.error(
+        `Error: Map must have at least ${MapValidationRules.requiredEndCount} end cells`,
+      );
+      return false;
+    }
+    if (endCount > MapValidationRules.requiredEndCount) {
+      console.error(
+        `Error: Map can have ${MapValidationRules.requiredEndCount} end cell(s)`,
+      );
+      return false;
+    }
+    return true;
   }
-  return true;
-};
+
+  private validateAllowedCharsRule(map: string[][]): boolean {
+    if (
+      map.some((row) =>
+        row.some((cell) => !MapValidationRules.allowedChars.includes(cell)),
+      )
+    ) {
+      console.error(`Error: Map contains invalid characters`);
+      return false;
+    }
+    return true;
+  }
+}

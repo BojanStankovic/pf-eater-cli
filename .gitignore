@@ -3,4 +3,4 @@ dist/
 coverage/
 *.log
 .env
-documentation/specifications.md
+docs/*

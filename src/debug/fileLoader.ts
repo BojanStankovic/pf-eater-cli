@@ -1,7 +1,8 @@
-import { FileLoader } from '../io/FileLoader';
+import { container } from '../di/container';
+import { IFileLoader } from '../io/IFileLoader';
 
 async function main() {
-  const loader = new FileLoader();
+  const loader = container.resolve<IFileLoader>('IFileLoader');
 
   try {
     const map = await loader.loadFile('valid_map_01.txt');
