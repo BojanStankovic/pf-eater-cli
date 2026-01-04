@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { container } from 'tsyringe';
-import { MapValidator } from '../validation/mapRulesValidator';
+import { MapValidator } from '../validation/mapValidator';
 import { FileLoader } from '../io/FileLoader';
 
 /**
