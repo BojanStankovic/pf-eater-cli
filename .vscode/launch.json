@@ -2,11 +2,11 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug FileLoader",
+      "name": "Debug MapLoader",
       "type": "node",
       "request": "launch",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["tsx", "src/debug/fileLoader.ts"],
+      "runtimeArgs": ["tsx", "src/debug/mapLoader.debugger.ts"],
       "skipFiles": ["<node_internals>/**"],
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",

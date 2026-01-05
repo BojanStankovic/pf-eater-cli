@@ -76,7 +76,7 @@ export class MapValidator implements IMapValidator {
     );
     if (startCount < MapValidationRules.requiredStartCount) {
       console.error(
-        `Error: Map must have at least ${MapValidationRules.requiredStartCount} start cells`,
+        `Error: Map must have at least ${MapValidationRules.requiredStartCount} start cell(s)`,
       );
       return false;
     }
@@ -102,7 +102,7 @@ export class MapValidator implements IMapValidator {
     );
     if (endCount < MapValidationRules.requiredEndCount) {
       console.error(
-        `Error: Map must have at least ${MapValidationRules.requiredEndCount} end cells`,
+        `Error: Map must have at least ${MapValidationRules.requiredEndCount} end cell(s)`,
       );
       return false;
     }

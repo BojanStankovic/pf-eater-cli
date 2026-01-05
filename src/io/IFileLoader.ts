@@ -6,7 +6,7 @@ export interface IFileLoader {
   /**
    * Loads a file from the ./maps directory
    * @param fileName - The name of the file
-   * @returns The file content as a jagged array of characters
+   * @returns The file content as a string
    */
-  loadFile(fileName: string): Promise<string[][]>;
+  loadFile(fileName: string): Promise<string>;
 }
