@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { container } from 'tsyringe';
 import { MapValidator } from '../validation/mapValidator';
 import { FileLoader } from '../io/FileLoader';
+import { MapGenerator } from '../core/data-structures/MapGenerator';
 
 /**
  * DI Container configuration
@@ -13,5 +14,6 @@ import { FileLoader } from '../io/FileLoader';
 // This allows injecting via interface tokens for better testability
 container.register('IMapValidator', { useClass: MapValidator });
 container.register('IFileLoader', { useClass: FileLoader });
+container.register('IMapGenerator', { useClass: MapGenerator });
 
 export { container };

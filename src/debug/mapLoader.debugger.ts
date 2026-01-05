@@ -1,11 +1,11 @@
 import { container } from '../di/container';
-import { IFileLoader } from '../io/IFileLoader';
+import { IMapGenerator } from '../core/data-structures/IMapGenerator';
 
 async function main() {
-  const loader = container.resolve<IFileLoader>('IFileLoader');
+  const mapGenerator = container.resolve<IMapGenerator>('IMapGenerator');
 
   try {
-    const map = await loader.loadFile('valid_map_01.txt');
+    const map = await mapGenerator.generateMap('invalid_map_01.txt');
     console.log('Map loaded successfully!');
     console.log('\n');
     console.log('Map dimensions:', map.length, 'rows');
