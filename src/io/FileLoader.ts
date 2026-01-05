@@ -1,10 +1,12 @@
 import { existsSync } from 'fs';
 import { readFile } from 'fs/promises';
-import path, { dirname, join } from 'path';
+import path from 'path';
+import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { injectable, inject } from 'tsyringe';
 import { IFileLoader } from './IFileLoader';
 import { IMapValidator } from '../validation/IMapValidator';
+import { findProjectRoot } from '../utils/fileSystemUtils';
 
 @injectable()
 export class FileLoader implements IFileLoader {
@@ -22,7 +24,7 @@ export class FileLoader implements IFileLoader {
       throw new Error('File must be a text file');
     }
 
-    const projectRoot = this.findProjectRoot(
+    const projectRoot = findProjectRoot(
       dirname(fileURLToPath(import.meta.url)),
     );
     const filePath = path.join(projectRoot, 'maps', fileName);
@@ -51,20 +53,5 @@ export class FileLoader implements IFileLoader {
     }
 
     return map;
-  }
-
-  // Resolve the /maps directory relative to the project root, regardless of current file location.
-  // Assume the project root contains a 'maps' directory and a package.json file.
-  // Find the project root by traversing upwards until we find package.json
-  private findProjectRoot(currentDir: string): string {
-    let dir = currentDir;
-    while (!existsSync(join(dir, 'package.json'))) {
-      const parent = dirname(dir);
-      if (parent === dir) {
-        throw new Error('Could not find project root (no package.json found)');
-      }
-      dir = parent;
-    }
-    return dir;
   }
 }
