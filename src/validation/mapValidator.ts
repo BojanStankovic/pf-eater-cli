@@ -1,6 +1,8 @@
 import { injectable } from 'tsyringe';
 import { CellType } from '../types/enums';
 import { IMapValidator } from './IMapValidator';
+import { IMap } from '../core/data-structures/interfaces/IMap';
+import { ICell } from '../core/data-structures/interfaces/ICell';
 
 const MapValidationRules = {
   allowedChars: [
@@ -43,35 +45,23 @@ const MapValidationRules = {
 
 @injectable()
 export class MapValidator implements IMapValidator {
-  validateRules(map: string[][]): boolean {
-    if (!this.validateStartRule(map)) {
+  validateRules(map: IMap): boolean {
+    if (!this.validateStartRule(map.cells)) {
       return false;
     }
-    if (!this.validateEndRule(map)) {
+    if (!this.validateEndRule(map.cells)) {
       return false;
     }
-    if (!this.validateAllowedCharactersRule(map)) {
+    if (!this.validateAllowedCharactersRule(map.cells)) {
       return false;
     }
     return true;
   }
 
-  validatePath(map: string[][]): boolean {
-    // TODO: implement the path validation
-    // The path validation should check if the path is connected from the start to the end.
-    // The path starts at the start cell.
-    // The '-' and '|' characters are the path characters.
-    // The '+' character is the intersection character.
-    // The food can be on the intersection or on the path, but not on the start or end cell.
-    // The path direction is maintained unless it hits an intersection.
-    // The path can't have branches, it can only go straight or turn at an intersection.
-    // The path should not contain any loops.
-    return true;
-  }
-
-  private validateStartRule(map: string[][]): boolean {
-    const startCount = map.reduce(
-      (acc, row) => acc + row.filter((cell) => cell === CellType.Start).length,
+  private validateStartRule(mapCells: ICell[][]): boolean {
+    const startCount = mapCells.reduce(
+      (acc, row) =>
+        acc + row.filter((cell) => cell.type === CellType.Start).length,
       0,
     );
     if (startCount < MapValidationRules.requiredStartCount) {
@@ -95,9 +85,10 @@ export class MapValidator implements IMapValidator {
   // the path validator will return true, and the eating algorithm will stop. So if there
   // are multiple end cells, the path validator will return true for the first end cell
   // and then return false for the second end cell.
-  private validateEndRule(map: string[][]): boolean {
-    const endCount = map.reduce(
-      (acc, row) => acc + row.filter((cell) => cell === CellType.End).length,
+  private validateEndRule(mapCells: ICell[][]): boolean {
+    const endCount = mapCells.reduce(
+      (acc, row) =>
+        acc + row.filter((cell) => cell.type === CellType.End).length,
       0,
     );
     if (endCount < MapValidationRules.requiredEndCount) {
@@ -115,10 +106,12 @@ export class MapValidator implements IMapValidator {
     return true;
   }
 
-  private validateAllowedCharactersRule(map: string[][]): boolean {
+  private validateAllowedCharactersRule(mapCells: ICell[][]): boolean {
     if (
-      map.some((row) =>
-        row.some((cell) => !MapValidationRules.allowedChars.includes(cell)),
+      mapCells.some((row) =>
+        row.some(
+          (cell) => !MapValidationRules.allowedChars.includes(cell.type),
+        ),
       )
     ) {
       console.error(`Error: Map contains invalid characters`);

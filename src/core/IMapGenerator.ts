@@ -1,3 +1,5 @@
+import { IMap } from './data-structures/interfaces/IMap';
+
 /**
  * Interface for map generation operations
  */
@@ -8,5 +10,5 @@ export interface IMapGenerator {
    * @returns The validated map as a jagged array of characters
    * @throws Error if the map is invalid
    */
-  generateMap(fileName: string): Promise<string[][]>;
+  generateMap(fileName: string): Promise<IMap>;
 }

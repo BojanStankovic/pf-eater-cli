@@ -2,7 +2,8 @@ import 'reflect-metadata';
 import { container } from 'tsyringe';
 import { MapValidator } from '../validation/mapValidator';
 import { FileLoader } from '../io/FileLoader';
-import { MapGenerator } from '../core/data-structures/MapGenerator';
+import { MapGenerator } from '../core/MapGenerator';
+import { MapSolver } from '../core/map-solver/MapSolver';
 
 /**
  * DI Container configuration
@@ -15,5 +16,6 @@ import { MapGenerator } from '../core/data-structures/MapGenerator';
 container.register('IMapValidator', { useClass: MapValidator });
 container.register('IFileLoader', { useClass: FileLoader });
 container.register('IMapGenerator', { useClass: MapGenerator });
+container.register('IMapSolver', { useClass: MapSolver });
 
 export { container };
