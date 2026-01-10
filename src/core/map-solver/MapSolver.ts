@@ -6,6 +6,7 @@ import { ICoordinate } from '../data-structures/interfaces/ICoordinate';
 import { ISimulationResult } from '../data-structures/interfaces/ISimulationResult';
 import { CellType } from '../../types/enums';
 import { IMapGenerator } from '../IMapGenerator';
+import { ICell } from '../data-structures/interfaces/ICell';
 
 @injectable()
 export class MapSolver implements IMapSolver {
@@ -25,37 +26,39 @@ export class MapSolver implements IMapSolver {
       start: { x: -1, y: -1 },
       end: { x: -1, y: -1 },
     },
-  ) {
-    this.initialize();
-  }
+  ) {}
 
-  public async simulate(): Promise<void> {
+  public async simulate(mapFileName: string): Promise<void> {
+    await this.initialize(mapFileName);
     this.render();
     while (!this.isFinished) {
-      await this.sleep(500); // Slow down for visual effect
+      await this.sleep(100); // Slow down for visual effect
       this.step();
       this.render();
     }
   }
 
-  /**
-   * Gets the current position of the path navigator (the robot emoji)
-   * @returns The current position of the path navigator (the robot emoji)
-   */
+  public async simulateWithoutDisplay(mapFileName: string): Promise<void> {
+    await this.initialize(mapFileName);
+    while (!this.isFinished) {
+      this.step();
+    }
+  }
+
   public getCurrentPosition(): ICoordinate {
     return this.currentPosition;
   }
 
-  /**
-   * Gets the result of the simulation
-   * @returns The result of the simulation
-   */
   public getResult(): ISimulationResult {
     return this.simulationResult;
   }
 
-  private async initialize(): Promise<void> {
-    this.map = await this.mapGenerator.generateMap('valid_map_01.txt');
+  private async initialize(mapFileName: string): Promise<void> {
+    // Reset state for reusability
+    this.simulationResult = { letters: [], path: [] };
+    this.isFinished = false;
+
+    this.map = await this.mapGenerator.generateMap(mapFileName);
     this.currentPosition = this.map.start;
     this.simulationResult.path.push(CellType.Start);
     this.previousPosition = this.map.start;
@@ -75,8 +78,10 @@ export class MapSolver implements IMapSolver {
     const cellContent =
       this.map.cells[this.currentPosition.y][this.currentPosition.x];
     this.simulationResult.path.push(cellContent.type);
-    if (cellContent.isLetter) {
+    if (cellContent.isLetter && !cellContent.isVisited) {
       this.simulationResult.letters.push(cellContent.type);
+      this.map.cells[this.currentPosition.y][this.currentPosition.x].isVisited =
+        true;
     } else if (cellContent.type === CellType.End) {
       this.isFinished = true;
     }
@@ -87,42 +92,90 @@ export class MapSolver implements IMapSolver {
     // Look Up, Right, Down, Left!
     // We can't have negative coordinates or coordinates greater than the map width or height,
     // so we need to check for that and filter out the candidates that are outside the map boundaries
-    const candidates = [
+    const allCandidates = [
       { x, y: y - 1 }, // Up
       { x: x + 1, y }, // Right
       { x, y: y + 1 }, // Down
       { x: x - 1, y }, // Left
     ].filter(
-      (cellCoord) =>
-        cellCoord.x >= 0 &&
-        cellCoord.y >= 0 &&
-        cellCoord.x < this.map.width &&
-        cellCoord.y < this.map.height,
+      (coord) =>
+        coord.x >= 0 &&
+        coord.y >= 0 &&
+        coord.x < this.map.width &&
+        coord.y < this.map.height,
     );
 
-    for (const nextCellCoordinates of candidates) {
-      // const nextCell =
-      //   this.map.cells[nextCellCoordinates.y][nextCellCoordinates.x];
-      // console.log(nextCell);
+    const validCandidates: ICoordinate[] = [];
+    for (const candidate of allCandidates) {
+      const isValid = this.isValidMove(candidate);
+      if (isValid) {
+        validCandidates.push(candidate);
+      }
+    }
 
-      if (this.isValidMove(nextCellCoordinates)) return nextCellCoordinates;
+    if (validCandidates.length === 0) {
+      throw new Error(
+        `Stuck at [${this.currentPosition.x}, ${this.currentPosition.y}]! No valid moves.`,
+      );
+    }
+
+    // Out of the valid candidates, return the one that keeps the direction
+    // of the movement consistent by checking the previous position and the current position.
+    // If the previous position and the current position are in the same row, return the one
+    // that keeps the direction of the movement consistent.
+    // If the previous position and the current position are in the same column, return the one
+    // that keeps the direction of the movement consistent.
+    // If this is the start of the path, return the first valid candidate.
+    if (
+      this.currentPosition.x === this.map.start.x &&
+      this.currentPosition.y === this.map.start.y
+    ) {
+      return validCandidates[0];
+    }
+    if (validCandidates.length === 1) {
+      return validCandidates[0];
+    }
+    const currentCell = this.getCellFromCoordinates(this.currentPosition);
+
+    // TODO: refactor this to be more readable and DRY
+    if (currentCell?.type === CellType.Intersection) {
+      // Return the candidate that is in the different direction from the current direction
+      if (this.previousPosition.x === this.currentPosition.x) {
+        return (
+          validCandidates.find(
+            (coordinate) => coordinate.y === this.currentPosition.y,
+          ) ?? null
+        );
+      } else if (this.previousPosition.y === this.currentPosition.y) {
+        return (
+          validCandidates.find(
+            (coordinate) => coordinate.x === this.currentPosition.x,
+          ) ?? null
+        );
+      }
+    }
+    if (this.previousPosition.x === this.currentPosition.x) {
+      return (
+        validCandidates.find(
+          (coordinate) => coordinate.x === this.currentPosition.x,
+        ) ?? null
+      );
+    } else if (this.previousPosition.y === this.currentPosition.y) {
+      return (
+        validCandidates.find(
+          (coordinate) => coordinate.y === this.currentPosition.y,
+        ) ?? null
+      );
     }
 
     return null;
   }
 
   private isValidMove(cellCoord: ICoordinate): boolean {
-    // Sanity check for boundaries
-    if (
-      cellCoord.y < 0 ||
-      cellCoord.y >= this.map.cells.length ||
-      cellCoord.x < 0 ||
-      cellCoord.x >= this.map.cells[0].length
-    ) {
+    const cell = this.getCellFromCoordinates(cellCoord);
+    if (!cell) {
       return false;
     }
-
-    const cell = this.map.cells[cellCoord.y][cellCoord.x];
 
     // It is not possible to move to the previous position
     if (
@@ -165,6 +218,10 @@ export class MapSolver implements IMapSolver {
       CellType.LetterY,
       CellType.LetterZ,
     ].includes(cell.type);
+  }
+
+  private getCellFromCoordinates(coord: ICoordinate): ICell | null {
+    return this.map.cells[coord.y][coord.x];
   }
 
   private render(): void {

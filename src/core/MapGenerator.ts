@@ -25,7 +25,8 @@ export class MapGenerator implements IMapGenerator {
     const lines = sanitizedContent.split('\n');
 
     const map: IMap = {
-      width: lines[0].length,
+      // Width is the length of the longest line
+      width: Math.max(...lines.map((line) => line.length)),
       height: lines.length,
       cells: lines.map((line) =>
         line.split('').map(
@@ -34,9 +35,7 @@ export class MapGenerator implements IMapGenerator {
               coord: { x: -1, y: -1 },
               type: char as CellType,
               isLetter: char.match(/[A-Z]/) !== null,
-              isCollected: char.match(/[A-Z]/) !== null,
-              isStart: char === CellType.Start,
-              isEnd: char === CellType.End,
+              isVisited: false,
             }) as ICell,
         ),
       ),
@@ -47,10 +46,17 @@ export class MapGenerator implements IMapGenerator {
     // Update the coordinates of the cells
     for (let y = 0; y < map.height; y++) {
       for (let x = 0; x < map.width; x++) {
+        // If the cell does not exist, skip it
+        if (!map.cells[y][x]) {
+          continue;
+        }
+
         map.cells[y][x].coord = { x, y };
+
         if (map.cells[y][x].type === CellType.Start) {
           map.start = { x, y };
         }
+
         if (map.cells[y][x].type === CellType.End) {
           map.end = { x, y };
         }

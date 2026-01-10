@@ -5,5 +5,5 @@ export interface ICell {
   coord: ICoordinate;
   type: CellType;
   isLetter: boolean;
-  isCollected: boolean;
+  isVisited: boolean;
 }
