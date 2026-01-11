@@ -3,6 +3,18 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { CellType } from '../types/enums';
 import { IMapValidator } from './IMapValidator';
 import { container } from '../di/container';
+import { parseMapLines } from '../utils/MapParser';
+import { IMap } from '../core/data-structures/interfaces/IMap';
+
+/**
+ * Helper function to convert 2D string arrays to IMap objects for testing
+ * @param stringArray - 2D array of strings representing the map
+ * @returns IMap object
+ */
+function createMapFromArray(stringArray: string[][]): IMap {
+  const lines = stringArray.map((row) => row.join(''));
+  return parseMapLines(lines);
+}
 
 describe('MapValidator', () => {
   let validator: IMapValidator;
@@ -22,7 +34,8 @@ describe('MapValidator', () => {
         ['x', '-', 'B', '-', '+', ' ', ' ', ' ', '+'],
       ];
 
-      expect(validator.validateRules(validMap)).toBe(true);
+      const map = createMapFromArray(validMap);
+      expect(validator.validateRules(map)).toBe(true);
     });
 
     it('should return false if map has no start cell', () => {
@@ -32,9 +45,10 @@ describe('MapValidator', () => {
         ['x', '-', 'B', '-'],
       ];
 
-      expect(validator.validateRules(mapWithoutStart)).toBe(false);
+      const map = createMapFromArray(mapWithoutStart);
+      expect(validator.validateRules(map)).toBe(false);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
-        'Error: Map must have at least 1 start cells',
+        'Error: Map must have at least 1 start cell(s)',
       );
     });
 
@@ -46,7 +60,8 @@ describe('MapValidator', () => {
         ['x', ' ', ' ', ' '],
       ];
 
-      expect(validator.validateRules(mapWithMultipleStarts)).toBe(false);
+      const map = createMapFromArray(mapWithMultipleStarts);
+      expect(validator.validateRules(map)).toBe(false);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         'Error: Map can have 1 start cell(s)',
       );
@@ -59,9 +74,10 @@ describe('MapValidator', () => {
         ['-', '-', 'B', '-'],
       ];
 
-      expect(validator.validateRules(mapWithoutEnd)).toBe(false);
+      const map = createMapFromArray(mapWithoutEnd);
+      expect(validator.validateRules(map)).toBe(false);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
-        'Error: Map must have at least 1 end cells',
+        'Error: Map must have at least 1 end cell(s)',
       );
     });
 
@@ -73,7 +89,8 @@ describe('MapValidator', () => {
         ['x', ' ', ' ', ' '],
       ];
 
-      expect(validator.validateRules(mapWithMultipleEnds)).toBe(false);
+      const map = createMapFromArray(mapWithMultipleEnds);
+      expect(validator.validateRules(map)).toBe(false);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         'Error: Map can have 1 end cell(s)',
       );
@@ -86,7 +103,8 @@ describe('MapValidator', () => {
         ['x', '-', '!', 'A'],
       ];
 
-      expect(validator.validateRules(mapWithInvalidChars)).toBe(false);
+      const map = createMapFromArray(mapWithInvalidChars);
+      expect(validator.validateRules(map)).toBe(false);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         'Error: Map contains invalid characters',
       );
@@ -99,7 +117,8 @@ describe('MapValidator', () => {
         ['x', '-', 'Z', '-', 'Y', '-', '+'],
       ];
 
-      expect(validator.validateRules(mapWithAllLetters)).toBe(true);
+      const map = createMapFromArray(mapWithAllLetters);
+      expect(validator.validateRules(map)).toBe(true);
     });
 
     it('should return false for lowercase letters (not in allowed chars)', () => {
@@ -108,7 +127,8 @@ describe('MapValidator', () => {
         ['x', ' ', ' ', ' ', ' '],
       ];
 
-      expect(validator.validateRules(mapWithLowercase)).toBe(false);
+      const map = createMapFromArray(mapWithLowercase);
+      expect(validator.validateRules(map)).toBe(false);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         'Error: Map contains invalid characters',
       );
@@ -125,7 +145,8 @@ describe('MapValidator', () => {
         ['x', ' ', ' ', ' '],
       ];
 
-      expect(validator.validateRules(complexMap)).toBe(true);
+      const map = createMapFromArray(complexMap);
+      expect(validator.validateRules(map)).toBe(true);
     });
 
     it('should return false when start validation fails even if other rules pass', () => {
@@ -134,7 +155,8 @@ describe('MapValidator', () => {
         ['x', ' ', ' ', ' '],
       ];
 
-      expect(validator.validateRules(mapWithNoStart)).toBe(false);
+      const map = createMapFromArray(mapWithNoStart);
+      expect(validator.validateRules(map)).toBe(false);
     });
 
     it('should return false when end validation fails even if other rules pass', () => {
@@ -143,28 +165,32 @@ describe('MapValidator', () => {
         ['-', ' ', ' ', ' '],
       ];
 
-      expect(validator.validateRules(mapWithNoEnd)).toBe(false);
+      const map = createMapFromArray(mapWithNoEnd);
+      expect(validator.validateRules(map)).toBe(false);
     });
 
     it('should return false when character validation fails even if start and end are valid', () => {
       const mapWithInvalidChar = [['@', '-', '&', '-', 'x']];
 
-      expect(validator.validateRules(mapWithInvalidChar)).toBe(false);
+      const map = createMapFromArray(mapWithInvalidChar);
+      expect(validator.validateRules(map)).toBe(false);
     });
 
     it('should handle empty map', () => {
       const emptyMap: string[][] = [];
 
-      expect(validator.validateRules(emptyMap)).toBe(false);
+      const map = createMapFromArray(emptyMap);
+      expect(validator.validateRules(map)).toBe(false);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
-        'Error: Map must have at least 1 start cells',
+        'Error: Map must have at least 1 start cell(s)',
       );
     });
 
     it('should handle map with empty rows', () => {
       const mapWithEmptyRows: string[][] = [[], []];
 
-      expect(validator.validateRules(mapWithEmptyRows)).toBe(false);
+      const map = createMapFromArray(mapWithEmptyRows);
+      expect(validator.validateRules(map)).toBe(false);
     });
 
     it('should validate that CellType enum values work correctly', () => {
@@ -174,19 +200,22 @@ describe('MapValidator', () => {
         [CellType.Empty, CellType.Empty, CellType.End],
       ];
 
-      expect(validator.validateRules(mapUsingEnums)).toBe(true);
+      const map = createMapFromArray(mapUsingEnums);
+      expect(validator.validateRules(map)).toBe(true);
     });
 
     it('should return true for a map with only start, path, and end', () => {
       const minimalMap = [['@', '-', 'x']];
 
-      expect(validator.validateRules(minimalMap)).toBe(true);
+      const map = createMapFromArray(minimalMap);
+      expect(validator.validateRules(map)).toBe(true);
     });
 
     it('should return false for numbers in the map', () => {
       const mapWithNumbers = [['@', '-', '1', '-', 'x']];
 
-      expect(validator.validateRules(mapWithNumbers)).toBe(false);
+      const map = createMapFromArray(mapWithNumbers);
+      expect(validator.validateRules(map)).toBe(false);
     });
   });
 });

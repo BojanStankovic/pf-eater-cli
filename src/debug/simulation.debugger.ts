@@ -7,8 +7,8 @@ async function main() {
   const mapSolver = container.resolve<IMapSolver>('IMapSolver');
 
   // Simulate a single map file
-  // await mapSolver.simulate('valid_map_06.txt');
-  // return;
+  await mapSolver.simulate('valid_map_04.txt');
+  return;
 
   // Get all map files in the maps folder
   const mapFiles = readdirSync(path.join(process.cwd(), 'maps')).filter(
