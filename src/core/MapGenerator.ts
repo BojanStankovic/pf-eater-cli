@@ -3,7 +3,7 @@ import { IMapGenerator } from './IMapGenerator';
 import { IFileLoader } from '../io/IFileLoader';
 import { IMapValidator } from '../validation/IMapValidator';
 import { IMap } from './data-structures/interfaces/IMap';
-import { parseMapLines } from '../utils/MapParser';
+import { parseMapLines } from '../utils/mapParser';
 
 @injectable()
 export class MapGenerator implements IMapGenerator {

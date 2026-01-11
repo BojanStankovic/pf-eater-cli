@@ -186,38 +186,13 @@ export class MapSolver implements IMapSolver {
     }
 
     // Can move to Path, Food, Intersection or End.
-    return [
-      CellType.HorizontalPath,
-      CellType.VerticalPath,
-      CellType.End,
-      CellType.Intersection,
-      CellType.LetterA,
-      CellType.LetterB,
-      CellType.LetterC,
-      CellType.LetterD,
-      CellType.LetterE,
-      CellType.LetterF,
-      CellType.LetterG,
-      CellType.LetterH,
-      CellType.LetterI,
-      CellType.LetterJ,
-      CellType.LetterK,
-      CellType.LetterL,
-      CellType.LetterM,
-      CellType.LetterN,
-      CellType.LetterO,
-      CellType.LetterP,
-      CellType.LetterQ,
-      CellType.LetterR,
-      CellType.LetterS,
-      CellType.LetterT,
-      CellType.LetterU,
-      CellType.LetterV,
-      CellType.LetterW,
-      CellType.LetterX,
-      CellType.LetterY,
-      CellType.LetterZ,
-    ].includes(cell.type);
+    return (
+      cell.type === CellType.HorizontalPath ||
+      cell.type === CellType.VerticalPath ||
+      cell.type === CellType.End ||
+      cell.type === CellType.Intersection ||
+      cell.isLetter
+    );
   }
 
   private getCellFromCoordinates(coord: ICoordinate): ICell | null {
