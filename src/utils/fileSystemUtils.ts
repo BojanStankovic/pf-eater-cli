@@ -1,5 +1,5 @@
-import { existsSync } from 'fs';
-import { dirname, join, resolve, normalize } from 'path';
+import { existsSync, readdirSync } from 'fs';
+import path, { dirname, join, resolve, normalize } from 'path';
 
 // Maximum depth to traverse (safety limit to prevent infinite loops)
 const MAX_TRAVERSAL_DEPTH = 10;
@@ -49,4 +49,10 @@ export function findProjectRoot(startingDirectory: string): string {
   }
 
   return currentDirectory;
+}
+
+export function getMapFiles(): string[] {
+  return readdirSync(path.join(findProjectRoot(process.cwd()), 'maps')).filter(
+    (file) => path.extname(file) === '.txt',
+  );
 }
