@@ -3,6 +3,8 @@ import { CellType } from '../types/enums';
 import { IMapValidator } from './IMapValidator';
 import { IMap } from '../core/data-structures/interfaces/IMap';
 import { ICell } from '../core/data-structures/interfaces/ICell';
+import { Result, Ok, Err } from '../core/types/Result';
+import { ValidationError, createValidationError } from '../core/types/AppError';
 
 const MapValidationRules = {
   allowedChars: [
@@ -45,68 +47,62 @@ const MapValidationRules = {
 
 @injectable()
 export class MapValidator implements IMapValidator {
-  validateRules(map: IMap): boolean {
-    if (!this.validateStartRule(map.cells)) {
-      return false;
+  validateRules(map: IMap): Result<true, ValidationError> {
+    const errors: string[] = [];
+
+    const startError = this.validateStartRule(map.cells);
+    if (startError) {
+      errors.push(startError);
     }
-    if (!this.validateEndRule(map.cells)) {
-      return false;
+
+    const endError = this.validateEndRule(map.cells);
+    if (endError) {
+      errors.push(endError);
     }
-    if (!this.validateAllowedCharactersRule(map.cells)) {
-      return false;
+
+    const charError = this.validateAllowedCharactersRule(map.cells);
+    if (charError) {
+      errors.push(charError);
     }
-    return true;
+
+    if (errors.length > 0) {
+      return Err(createValidationError(errors));
+    }
+
+    return Ok(true);
   }
 
-  private validateStartRule(mapCells: ICell[][]): boolean {
+  private validateStartRule(mapCells: ICell[][]): string | null {
     const startCount = mapCells.reduce(
       (acc, row) =>
         acc + row.filter((cell) => cell.type === CellType.Start).length,
       0,
     );
     if (startCount < MapValidationRules.requiredStartCount) {
-      console.error(
-        `Error: Map must have at least ${MapValidationRules.requiredStartCount} start cell(s)`,
-      );
-      return false;
+      return 'Missing start cell (@)';
     }
     if (startCount > MapValidationRules.requiredStartCount) {
-      console.error(
-        `Error: Map can have ${MapValidationRules.requiredStartCount} start cell(s)`,
-      );
-      return false;
+      return 'Multiple start cells';
     }
-    return true;
+    return null;
   }
 
-  // TODO: it is possible that multiple end cells are valid, but we should still validate
-  // that there is at least one end cell. This is because the path validator will validate
-  // that the path is connected from the start to the end and once the first end is found,
-  // the path validator will return true, and the eating algorithm will stop. So if there
-  // are multiple end cells, the path validator will return true for the first end cell
-  // and then return false for the second end cell.
-  private validateEndRule(mapCells: ICell[][]): boolean {
+  private validateEndRule(mapCells: ICell[][]): string | null {
     const endCount = mapCells.reduce(
       (acc, row) =>
         acc + row.filter((cell) => cell.type === CellType.End).length,
       0,
     );
     if (endCount < MapValidationRules.requiredEndCount) {
-      console.error(
-        `Error: Map must have at least ${MapValidationRules.requiredEndCount} end cell(s)`,
-      );
-      return false;
+      return 'Missing end cell (x)';
     }
     if (endCount > MapValidationRules.requiredEndCount) {
-      console.error(
-        `Error: Map can have ${MapValidationRules.requiredEndCount} end cell(s)`,
-      );
-      return false;
+      return 'Multiple end cells';
     }
-    return true;
+    return null;
   }
 
-  private validateAllowedCharactersRule(mapCells: ICell[][]): boolean {
+  private validateAllowedCharactersRule(mapCells: ICell[][]): string | null {
     if (
       mapCells.some((row) =>
         row.some(
@@ -114,9 +110,8 @@ export class MapValidator implements IMapValidator {
         ),
       )
     ) {
-      console.error(`Error: Map contains invalid characters`);
-      return false;
+      return 'Invalid characters';
     }
-    return true;
+    return null;
   }
 }

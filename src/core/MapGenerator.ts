@@ -3,7 +3,9 @@ import { IMapGenerator } from './IMapGenerator';
 import { IFileLoader } from '../io/IFileLoader';
 import { IMapValidator } from '../validation/IMapValidator';
 import { IMap } from './data-structures/interfaces/IMap';
-import { parseMapLines } from '../utils/mapParser';
+import { parseMapLines } from '../utils/MapParser';
+import { Result, Ok } from './types/Result';
+import { FileError, ValidationError } from './types/AppError';
 
 @injectable()
 export class MapGenerator implements IMapGenerator {
@@ -15,20 +17,27 @@ export class MapGenerator implements IMapGenerator {
   /**
    * Generates and validates maps from the content of a loaded txt file
    */
-  async generateMap(fileName: string): Promise<IMap> {
+  async generateMap(
+    fileName: string,
+  ): Promise<Result<IMap, FileError | ValidationError>> {
     // Load file content
-    const fileContent = await this.fileLoader.loadFile(fileName);
+    const fileResult = await this.fileLoader.loadFile(fileName);
+
+    if (!fileResult.success) {
+      return fileResult;
+    }
 
     // Parse the file content into a map structure
-    const sanitizedContent = fileContent.replace(/\r\n/g, '\n');
+    const sanitizedContent = fileResult.value.replace(/\r\n/g, '\n');
     const lines = sanitizedContent.split('\n');
     const map = parseMapLines(lines);
 
     // Validate the map according to the rules
-    if (!this.mapValidator.validateRules(map)) {
-      throw new Error(`File ${fileName} does not contain a valid map`);
+    const validationResult = this.mapValidator.validateRules(map);
+    if (!validationResult.success) {
+      return validationResult;
     }
 
-    return map;
+    return Ok(map);
   }
 }

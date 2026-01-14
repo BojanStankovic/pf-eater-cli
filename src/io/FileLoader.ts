@@ -6,6 +6,13 @@ import { fileURLToPath } from 'url';
 import { injectable } from 'tsyringe';
 import { IFileLoader } from './IFileLoader';
 import { findProjectRoot } from '../utils/fileSystemUtils';
+import { Result, Ok, Err } from '../core/types/Result';
+import {
+  FileError,
+  createFileNotFoundError,
+  createFileEmptyError,
+  createInvalidFileTypeError,
+} from '../core/types/AppError';
 
 /**
  * Loads files from the file system
@@ -17,11 +24,11 @@ export class FileLoader implements IFileLoader {
    * Loads a file from the ./maps directory. The file must be a txt file.
    * This needs to work on Windows, Linux and macOS.
    * @param fileName - The name of the file.
-   * @returns The file content as a string.
+   * @returns Result with file content as string, or FileError if failed.
    */
-  async loadFile(fileName: string): Promise<string> {
+  async loadFile(fileName: string): Promise<Result<string, FileError>> {
     if (!fileName.endsWith('.txt')) {
-      throw new Error('File must be a text file');
+      return Err(createInvalidFileTypeError(fileName));
     }
 
     const projectRoot = findProjectRoot(
@@ -29,16 +36,14 @@ export class FileLoader implements IFileLoader {
     );
     const filePath = path.join(projectRoot, 'maps', fileName);
     if (!existsSync(filePath)) {
-      throw new Error(
-        `File ${fileName} does not exist in {project-root}/maps/ directory`,
-      );
+      return Err(createFileNotFoundError(fileName));
     }
 
     const fileContent = await readFile(filePath, 'utf-8');
     if (fileContent.length === 0) {
-      throw new Error(`File ${fileName} is empty`);
+      return Err(createFileEmptyError(fileName));
     }
 
-    return fileContent;
+    return Ok(fileContent);
   }
 }

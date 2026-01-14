@@ -1,9 +1,11 @@
 import { inject, injectable } from 'tsyringe';
-import { ISimulationRunner } from './ISimulationRunner';
+import { ISimulationRunner, SimulationResultMap } from './ISimulationRunner';
 import { IMapSolver } from '../../core/map-solver/IMapSolver';
 import { IResultPresenter } from '../presenters/IResultPresenter';
 import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
 import { getMapFiles } from '../../utils/fileSystemUtils';
+import { Result } from '../../core/types/Result';
+import { SimulationError } from '../../core/types/AppError';
 
 @injectable()
 export class SimulationRunner implements ISimulationRunner {
@@ -15,29 +17,28 @@ export class SimulationRunner implements ISimulationRunner {
   async runSingle(
     mapFileName: string,
     displaySimulation: boolean,
-  ): Promise<ISimulationResult> {
-    if (displaySimulation) {
-      await this.mapSolver.simulate(mapFileName);
-    } else {
-      await this.mapSolver.simulateWithoutDisplay(mapFileName);
-    }
+  ): Promise<Result<ISimulationResult, SimulationError>> {
+    const result = displaySimulation
+      ? await this.mapSolver.simulate(mapFileName)
+      : await this.mapSolver.simulateWithoutDisplay(mapFileName);
 
-    const result = this.mapSolver.getResult();
-    this.presenter.displaySingleResult(mapFileName, result);
+    if (result.success) {
+      this.presenter.displaySingleResult(mapFileName, result.value);
+    }
 
     return result;
   }
 
-  async runAll(): Promise<Map<string, ISimulationResult>> {
+  async runAll(): Promise<SimulationResultMap> {
     const mapFiles = getMapFiles();
-    const results = new Map<string, ISimulationResult>();
+    const results: SimulationResultMap = new Map();
 
     for (let i = 0; i < mapFiles.length; i++) {
       const mapFile = mapFiles[i];
       this.presenter.displayProgress(i + 1, mapFiles.length, mapFile);
 
-      await this.mapSolver.simulateWithoutDisplay(mapFile);
-      results.set(mapFile, this.mapSolver.getResult());
+      const result = await this.mapSolver.simulateWithoutDisplay(mapFile);
+      results.set(mapFile, result);
     }
 
     this.presenter.displayAllResults(results);
