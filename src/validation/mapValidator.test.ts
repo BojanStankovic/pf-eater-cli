@@ -205,7 +205,7 @@ describe('MapValidator', () => {
 
     it('should validate that CellType enum values work correctly', () => {
       const mapUsingEnums = [
-        [CellType.Start, CellType.HorizontalPath, CellType.Intersection],
+        [CellType.Start, CellType.HorizontalPath, CellType.Turn],
         [CellType.Empty, CellType.Empty, CellType.VerticalPath],
         [CellType.Empty, CellType.Empty, CellType.End],
       ];

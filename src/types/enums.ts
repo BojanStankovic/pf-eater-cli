@@ -3,7 +3,7 @@ export enum CellType {
   End = 'x',
   HorizontalPath = '-',
   VerticalPath = '|',
-  Intersection = '+',
+  Turn = '+',
   Empty = ' ',
   // Letters
   LetterA = 'A',

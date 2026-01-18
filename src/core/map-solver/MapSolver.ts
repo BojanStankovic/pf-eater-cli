@@ -8,7 +8,11 @@ import { CellType } from '../../types/enums';
 import { IMapGenerator } from '../IMapGenerator';
 import { ICell } from '../data-structures/interfaces/ICell';
 import { Result, Ok, Err } from '../types/Result';
-import { SimulationError, createStuckError, createMapError } from '../types/AppError';
+import {
+  SimulationError,
+  createStuckError,
+  createMapError,
+} from '../types/AppError';
 
 @injectable()
 export class MapSolver implements IMapSolver {
@@ -170,28 +174,44 @@ export class MapSolver implements IMapSolver {
     ) {
       return validCandidates[0];
     }
+
+    const currentCell = this.getCellFromCoordinates(this.currentPosition);
+
+    // At an intersection, the robot MUST turn (cannot go straight)
+    if (currentCell?.type === CellType.Turn) {
+      // Find candidates that represent a turn (perpendicular to current direction)
+      const turnCandidates: ICoordinate[] = [];
+
+      if (this.previousPosition.x === this.currentPosition.x) {
+        // Currently moving vertically, must turn horizontally
+        turnCandidates.push(
+          ...validCandidates.filter(
+            (coordinate) => coordinate.y === this.currentPosition.y,
+          ),
+        );
+      } else if (this.previousPosition.y === this.currentPosition.y) {
+        // Currently moving horizontally, must turn vertically
+        turnCandidates.push(
+          ...validCandidates.filter(
+            (coordinate) => coordinate.x === this.currentPosition.x,
+          ),
+        );
+      }
+
+      // At the turn, there must be exactly ONE valid turn option
+      // Zero options = nowhere to turn (unsolvable)
+      // Multiple options = ambiguous turn (unsolvable)
+      if (turnCandidates.length !== 1) {
+        return null;
+      }
+
+      return turnCandidates[0];
+    }
+
     if (validCandidates.length === 1) {
       return validCandidates[0];
     }
-    const currentCell = this.getCellFromCoordinates(this.currentPosition);
 
-    // TODO: refactor this to be more readable and DRY
-    if (currentCell?.type === CellType.Intersection) {
-      // Return the candidate that is in the different direction from the current direction
-      if (this.previousPosition.x === this.currentPosition.x) {
-        return (
-          validCandidates.find(
-            (coordinate) => coordinate.y === this.currentPosition.y,
-          ) ?? null
-        );
-      } else if (this.previousPosition.y === this.currentPosition.y) {
-        return (
-          validCandidates.find(
-            (coordinate) => coordinate.x === this.currentPosition.x,
-          ) ?? null
-        );
-      }
-    }
     if (this.previousPosition.x === this.currentPosition.x) {
       return (
         validCandidates.find(
@@ -228,7 +248,7 @@ export class MapSolver implements IMapSolver {
       cell.type === CellType.HorizontalPath ||
       cell.type === CellType.VerticalPath ||
       cell.type === CellType.End ||
-      cell.type === CellType.Intersection ||
+      cell.type === CellType.Turn ||
       cell.isLetter
     );
   }
