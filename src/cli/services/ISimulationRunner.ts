@@ -1,6 +1,6 @@
 import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
-import { Result } from '../../core/types/Result';
-import { SimulationError } from '../../core/types/AppError';
+import { Result } from '../../types/result';
+import { SimulationError } from '../../types/errors';
 
 export type SimulationResultMap = Map<
   string,

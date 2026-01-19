@@ -3,7 +3,7 @@ import { IResultPresenter } from './IResultPresenter';
 import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
 import { TableFormatter } from '../utils/TableFormatter';
 import { SimulationResultMap } from '../services/ISimulationRunner';
-import { SimulationError, getErrorMessage } from '../../core/types/AppError';
+import { SimulationError, getErrorMessage } from '../../types/errors';
 
 @injectable()
 export class ConsoleResultPresenter implements IResultPresenter {

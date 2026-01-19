@@ -7,12 +7,12 @@ import { ISimulationResult } from '../data-structures/interfaces/ISimulationResu
 import { CellType } from '../../types/enums';
 import { IMapGenerator } from '../IMapGenerator';
 import { ICell } from '../data-structures/interfaces/ICell';
-import { Result, Ok, Err } from '../types/Result';
+import { Result, Ok, Err } from '../../types/result';
 import {
   SimulationError,
   createStuckError,
   createMapError,
-} from '../types/AppError';
+} from '../../types/errors';
 
 @injectable()
 export class MapSolver implements IMapSolver {

@@ -1,7 +1,7 @@
 import { ISimulationResult } from '../data-structures/interfaces/ISimulationResult';
 import { ICoordinate } from '../data-structures/interfaces/ICoordinate';
-import { Result } from '../types/Result';
-import { SimulationError } from '../types/AppError';
+import { Result } from '../../types/result';
+import { SimulationError } from '../../types/errors';
 
 /**
  * Interface for map solver operations

@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ConsoleResultPresenter } from '../presenters/ConsoleResultPresenter';
 import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
 import { SimulationResultMap } from '../services/ISimulationRunner';
-import { SimulationError } from '../../core/types/AppError';
+import { SimulationError } from '../../types/errors';
 
 describe('ConsoleResultPresenter', () => {
   let presenter: ConsoleResultPresenter;

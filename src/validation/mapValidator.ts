@@ -3,8 +3,8 @@ import { CellType } from '../types/enums';
 import { IMapValidator } from './IMapValidator';
 import { IMap } from '../core/data-structures/interfaces/IMap';
 import { ICell } from '../core/data-structures/interfaces/ICell';
-import { Result, Ok, Err } from '../core/types/Result';
-import { ValidationError, createValidationError } from '../core/types/AppError';
+import { Result, Ok, Err } from '../types/result';
+import { ValidationError, createValidationError } from '../types/errors';
 
 const MapValidationRules = {
   allowedChars: [

@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { CellType } from '../types/enums';
 import { IMapValidator } from './IMapValidator';
 import { container } from '../di/container';
-import { parseMapLines } from '../utils/MapParser';
+import { parseMapLines } from '../utils/mapParser';
 import { IMap } from '../core/data-structures/interfaces/IMap';
 
 /**

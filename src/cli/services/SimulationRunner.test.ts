@@ -4,8 +4,8 @@ import { SimulationRunner } from '../services/SimulationRunner';
 import { IMapSolver } from '../../core/map-solver/IMapSolver';
 import { IResultPresenter } from '../presenters/IResultPresenter';
 import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
-import { Result } from '../../core/types/Result';
-import { SimulationError } from '../../core/types/AppError';
+import { Result } from '../../types/result';
+import { SimulationError } from '../../types/errors';
 import { SimulationResultMap } from '../services/ISimulationRunner';
 
 vi.mock('../../utils/fileSystemUtils', () => ({

@@ -3,9 +3,9 @@ import { IMapGenerator } from './IMapGenerator';
 import { IFileLoader } from '../io/IFileLoader';
 import { IMapValidator } from '../validation/IMapValidator';
 import { IMap } from './data-structures/interfaces/IMap';
-import { parseMapLines } from '../utils/MapParser';
-import { Result, Ok } from './types/Result';
-import { FileError, ValidationError } from './types/AppError';
+import { parseMapLines } from '../utils/mapParser';
+import { Result, Ok } from '../types/result';
+import { FileError, ValidationError } from '../types/errors';
 
 @injectable()
 export class MapGenerator implements IMapGenerator {

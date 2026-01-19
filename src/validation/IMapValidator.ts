@@ -1,6 +1,6 @@
 import { IMap } from '../core/data-structures/interfaces/IMap';
-import { Result } from '../core/types/Result';
-import { ValidationError } from '../core/types/AppError';
+import { Result } from '../types/result';
+import { ValidationError } from '../types/errors';
 
 /**
  * Interface for map validation

@@ -1,6 +1,6 @@
 import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
 import { SimulationResultMap } from '../services/ISimulationRunner';
-import { SimulationError } from '../../core/types/AppError';
+import { SimulationError } from '../../types/errors';
 
 export interface IResultPresenter {
   displaySingleResult(mapName: string, result: ISimulationResult): void;
