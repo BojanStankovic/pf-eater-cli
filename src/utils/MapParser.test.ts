@@ -150,7 +150,7 @@ describe('parseMapLines', () => {
     expect(map.cells[0][1].type).toBe(CellType.Empty);
     expect(map.cells[0][2].type).toBe(CellType.HorizontalPath);
     expect(map.cells[0][3].type).toBe(CellType.VerticalPath);
-    expect(map.cells[0][4].type).toBe(CellType.Intersection);
+    expect(map.cells[0][4].type).toBe(CellType.Turn);
     expect(map.cells[0][5].type).toBe(CellType.End);
   });
 

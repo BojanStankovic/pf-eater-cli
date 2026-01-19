@@ -36,7 +36,14 @@
       "type": "node",
       "request": "launch",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["tsx", "src/cli/index.ts"],
+      "runtimeArgs": [
+        "tsx",
+        "src/cli/index.ts",
+        "eat",
+        "-m",
+        "valid_map_01.txt",
+        "-d"
+      ],
       "skipFiles": ["<node_internals>/**"],
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",

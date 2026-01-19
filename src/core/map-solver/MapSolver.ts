@@ -7,9 +7,18 @@ import { ISimulationResult } from '../data-structures/interfaces/ISimulationResu
 import { CellType } from '../../types/enums';
 import { IMapGenerator } from '../IMapGenerator';
 import { ICell } from '../data-structures/interfaces/ICell';
+import { Result, Ok, Err } from '../types/Result';
+import {
+  SimulationError,
+  createStuckError,
+  createMapError,
+} from '../types/AppError';
 
 @injectable()
 export class MapSolver implements IMapSolver {
+  private stuckError: SimulationError | null = null;
+  private stuckReason: string | undefined = undefined;
+
   constructor(
     @inject('IMapGenerator') private readonly mapGenerator: IMapGenerator,
     private simulationResult: ISimulationResult = {
@@ -28,21 +37,45 @@ export class MapSolver implements IMapSolver {
     },
   ) {}
 
-  public async simulate(mapFileName: string): Promise<void> {
-    await this.initialize(mapFileName);
+  public async simulate(
+    mapFileName: string,
+  ): Promise<Result<ISimulationResult, SimulationError>> {
+    const initResult = await this.initialize(mapFileName);
+    if (!initResult.success) {
+      return initResult;
+    }
+
     this.render();
-    while (!this.isFinished) {
+    while (!this.isFinished && !this.stuckError) {
       await this.sleep(100); // Slow down for visual effect
       this.step();
       this.render();
     }
+
+    if (this.stuckError) {
+      return Err(this.stuckError);
+    }
+
+    return Ok(this.simulationResult);
   }
 
-  public async simulateWithoutDisplay(mapFileName: string): Promise<void> {
-    await this.initialize(mapFileName);
-    while (!this.isFinished) {
+  public async simulateWithoutDisplay(
+    mapFileName: string,
+  ): Promise<Result<ISimulationResult, SimulationError>> {
+    const initResult = await this.initialize(mapFileName);
+    if (!initResult.success) {
+      return initResult;
+    }
+
+    while (!this.isFinished && !this.stuckError) {
       this.step();
     }
+
+    if (this.stuckError) {
+      return Err(this.stuckError);
+    }
+
+    return Ok(this.simulationResult);
   }
 
   public getCurrentPosition(): ICoordinate {
@@ -53,23 +86,37 @@ export class MapSolver implements IMapSolver {
     return this.simulationResult;
   }
 
-  private async initialize(mapFileName: string): Promise<void> {
+  private async initialize(
+    mapFileName: string,
+  ): Promise<Result<ISimulationResult, SimulationError>> {
     // Reset state for reusability
     this.simulationResult = { letters: [], path: [] };
     this.isFinished = false;
+    this.stuckError = null;
+    this.stuckReason = undefined;
 
-    this.map = await this.mapGenerator.generateMap(mapFileName);
+    const mapResult = await this.mapGenerator.generateMap(mapFileName);
+    if (!mapResult.success) {
+      return Err(createMapError(mapResult.error));
+    }
+
+    this.map = mapResult.value;
     this.currentPosition = this.map.start;
     this.simulationResult.path.push(CellType.Start);
     this.previousPosition = this.map.start;
+
+    return Ok(this.simulationResult);
   }
 
   private step(): void {
     const nextMove = this.findNextMove();
     if (!nextMove) {
-      throw new Error(
-        `Stuck at [${this.currentPosition.x}, ${this.currentPosition.y}]! No valid moves.`,
+      this.stuckError = createStuckError(
+        this.currentPosition.x,
+        this.currentPosition.y,
+        this.stuckReason,
       );
+      return;
     }
 
     // Update State
@@ -114,46 +161,64 @@ export class MapSolver implements IMapSolver {
     }
 
     if (validCandidates.length === 0) {
-      throw new Error(
-        `Stuck at [${this.currentPosition.x}, ${this.currentPosition.y}]! No valid moves.`,
-      );
+      return null;
     }
 
     // Out of the valid candidates, return the one that keeps the direction
-    // of the movement consistent by checking the previous position and the current position.
-    // If the previous position and the current position are in the same row, return the one
-    // that keeps the direction of the movement consistent.
-    // If the previous position and the current position are in the same column, return the one
-    // that keeps the direction of the movement consistent.
-    // If this is the start of the path, return the first valid candidate.
+    // of the movement.
+    // Branching = ambiguous turn (unsolvable)
     if (
       this.currentPosition.x === this.map.start.x &&
       this.currentPosition.y === this.map.start.y
     ) {
+      if (validCandidates.length > 1) {
+        this.stuckReason = 'branching';
+        return null;
+      }
       return validCandidates[0];
     }
+
+    const currentCell = this.getCellFromCoordinates(this.currentPosition);
+
+    // At an intersection, the robot MUST turn (cannot go straight)
+    if (currentCell?.type === CellType.Turn) {
+      // Find candidates that represent a turn (perpendicular to current direction)
+      const turnCandidates: ICoordinate[] = [];
+
+      if (this.previousPosition.x === this.currentPosition.x) {
+        // Currently moving vertically, must turn horizontally
+        turnCandidates.push(
+          ...validCandidates.filter(
+            (coordinate) => coordinate.y === this.currentPosition.y,
+          ),
+        );
+      } else if (this.previousPosition.y === this.currentPosition.y) {
+        // Currently moving horizontally, must turn vertically
+        turnCandidates.push(
+          ...validCandidates.filter(
+            (coordinate) => coordinate.x === this.currentPosition.x,
+          ),
+        );
+      }
+
+      // At the turn, there must be exactly ONE valid turn option
+      // Zero options = nowhere to turn (unsolvable)
+      // Branching = ambiguous turn (unsolvable)
+      if (turnCandidates.length === 0) {
+        return null;
+      }
+      if (turnCandidates.length > 1) {
+        this.stuckReason = 'branching';
+        return null;
+      }
+
+      return turnCandidates[0];
+    }
+
     if (validCandidates.length === 1) {
       return validCandidates[0];
     }
-    const currentCell = this.getCellFromCoordinates(this.currentPosition);
 
-    // TODO: refactor this to be more readable and DRY
-    if (currentCell?.type === CellType.Intersection) {
-      // Return the candidate that is in the different direction from the current direction
-      if (this.previousPosition.x === this.currentPosition.x) {
-        return (
-          validCandidates.find(
-            (coordinate) => coordinate.y === this.currentPosition.y,
-          ) ?? null
-        );
-      } else if (this.previousPosition.y === this.currentPosition.y) {
-        return (
-          validCandidates.find(
-            (coordinate) => coordinate.x === this.currentPosition.x,
-          ) ?? null
-        );
-      }
-    }
     if (this.previousPosition.x === this.currentPosition.x) {
       return (
         validCandidates.find(
@@ -190,7 +255,7 @@ export class MapSolver implements IMapSolver {
       cell.type === CellType.HorizontalPath ||
       cell.type === CellType.VerticalPath ||
       cell.type === CellType.End ||
-      cell.type === CellType.Intersection ||
+      cell.type === CellType.Turn ||
       cell.isLetter
     );
   }
@@ -232,12 +297,3 @@ export class MapSolver implements IMapSolver {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }
-
-// Path Navigator Rules:
-// The path must be connected from the start to the end.
-// The path starts at the start cell.
-// The '-' and '|' characters are the path characters.
-// The '+' character is the intersection character.
-// The food can be on the intersection or on the path, but not on the start or end cell.
-// The path direction is maintained unless it hits an intersection.
-// The path can't have branches, it can only go straight or turn at an intersection.

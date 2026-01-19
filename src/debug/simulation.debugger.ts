@@ -1,19 +1,16 @@
 import { container } from '../di/container';
 import { IMapSolver } from '../core/map-solver/IMapSolver';
-import { readdirSync } from 'fs';
-import path from 'path';
+import { getMapFiles } from '../utils/fileSystemUtils';
 
 async function main() {
   const mapSolver = container.resolve<IMapSolver>('IMapSolver');
 
   // Simulate a single map file
-  await mapSolver.simulate('valid_map_04.txt');
-  return;
+  // await mapSolver.simulate('valid_map_04.txt');
+  // return;
 
   // Get all map files in the maps folder
-  const mapFiles = readdirSync(path.join(process.cwd(), 'maps')).filter(
-    (file) => path.extname(file) === '.txt',
-  );
+  const mapFiles = getMapFiles();
 
   let counter = 0;
   for (const mapFile of mapFiles) {

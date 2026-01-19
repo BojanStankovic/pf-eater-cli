@@ -1,4 +1,6 @@
 import { IMap } from '../core/data-structures/interfaces/IMap';
+import { Result } from '../core/types/Result';
+import { ValidationError } from '../core/types/AppError';
 
 /**
  * Interface for map validation
@@ -8,7 +10,7 @@ export interface IMapValidator {
   /**
    * Validates a map against defined rules
    * @param map - The map to validate
-   * @returns True if the map is valid, false otherwise
+   * @returns Result with true if valid, or ValidationError with details if invalid
    */
-  validateRules(map: IMap): boolean;
+  validateRules(map: IMap): Result<true, ValidationError>;
 }

@@ -4,6 +4,8 @@ import { MapValidator } from '../validation/mapValidator';
 import { FileLoader } from '../io/FileLoader';
 import { MapGenerator } from '../core/MapGenerator';
 import { MapSolver } from '../core/map-solver/MapSolver';
+import { ConsoleResultPresenter } from '../cli/presenters/ConsoleResultPresenter';
+import { SimulationRunner } from '../cli/services/SimulationRunner';
 
 /**
  * DI Container configuration
@@ -17,5 +19,7 @@ container.register('IMapValidator', { useClass: MapValidator });
 container.register('IFileLoader', { useClass: FileLoader });
 container.register('IMapGenerator', { useClass: MapGenerator });
 container.register('IMapSolver', { useClass: MapSolver });
+container.register('IResultPresenter', { useClass: ConsoleResultPresenter });
+container.register('ISimulationRunner', { useClass: SimulationRunner });
 
 export { container };
