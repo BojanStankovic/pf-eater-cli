@@ -3,26 +3,40 @@ import { container } from '@/di/container';
 import { SimulationRunner } from '@/interfaces/SimulationRunner';
 import { ResultPresenter } from '@/interfaces/ResultPresenter';
 
-interface EatCommandOptions {
+export interface EatCommandOptions {
   map?: string;
   display?: boolean;
   all?: boolean;
 }
 
-function validateOptions(options: EatCommandOptions): string | null {
+export type ValidationResult =
+  | { valid: true }
+  | { valid: false; error: string };
+
+export function validateOptions(options: EatCommandOptions): ValidationResult {
   if (options.map && options.all) {
-    return 'Options --map and --all are mutually exclusive. Please use only one.';
+    return {
+      valid: false,
+      error: 'Options --map and --all are mutually exclusive. Please use only one.',
+    };
   }
 
   if (!options.map && !options.all) {
-    return 'Either --map <fileName> or --all must be specified.';
+    return {
+      valid: false,
+      error: 'Either --map <fileName> or --all must be specified.',
+    };
   }
 
   if (options.all && options.display) {
-    return 'Option --display cannot be used with --all. Display mode is only available for single map simulation.';
+    return {
+      valid: false,
+      error:
+        'Option --display cannot be used with --all. Display mode is only available for single map simulation.',
+    };
   }
 
-  return null;
+  return { valid: true };
 }
 
 export function createEatCommand(): Command {
@@ -37,9 +51,9 @@ export function createEatCommand(): Command {
     .action(async (options: EatCommandOptions) => {
       const presenter = container.resolve<ResultPresenter>('ResultPresenter');
 
-      const validationError = validateOptions(options);
-      if (validationError) {
-        console.error(`Error: ${validationError}`);
+      const validationResult = validateOptions(options);
+      if (!validationResult.valid) {
+        console.error(`Error: ${validationResult.error}`);
         process.exit(1);
       }
 
