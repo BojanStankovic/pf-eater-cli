@@ -1,20 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { TableFormatter, TableRow } from '../utils/TableFormatter';
+import { formatTable, TableRow } from './formatTable';
 
 describe('TableFormatter', () => {
-  describe('format', () => {
+  describe('formatTable', () => {
     it('should format a simple table with headers and rows', () => {
-      const formatter = new TableFormatter([
-        { header: 'Name' },
-        { header: 'Value' },
-      ]);
-
       const rows: TableRow[] = [
         { Name: 'foo', Value: 'bar' },
         { Name: 'baz', Value: 'qux' },
       ];
 
-      const result = formatter.format(rows);
+      const result = formatTable(
+        [{ header: 'Name' }, { header: 'Value' }],
+        rows,
+      );
       const lines = result.split('\n');
 
       expect(lines[0]).toBe('┌──────┬───────┐');
@@ -26,14 +24,9 @@ describe('TableFormatter', () => {
     });
 
     it('should auto-size columns based on content', () => {
-      const formatter = new TableFormatter([
-        { header: 'A' },
-        { header: 'B' },
-      ]);
-
       const rows: TableRow[] = [{ A: 'longervalue', B: 'x' }];
 
-      const result = formatter.format(rows);
+      const result = formatTable([{ header: 'A' }, { header: 'B' }], rows);
       const lines = result.split('\n');
 
       // Header row should have column widths expanded to fit content
@@ -43,14 +36,12 @@ describe('TableFormatter', () => {
     });
 
     it('should handle empty rows', () => {
-      const formatter = new TableFormatter([
-        { header: 'Col1' },
-        { header: 'Col2' },
-      ]);
-
       const rows: TableRow[] = [];
 
-      const result = formatter.format(rows);
+      const result = formatTable(
+        [{ header: 'Col1' }, { header: 'Col2' }],
+        rows,
+      );
       const lines = result.split('\n');
 
       expect(lines.length).toBe(4);
@@ -61,60 +52,54 @@ describe('TableFormatter', () => {
     });
 
     it('should handle missing values in rows', () => {
-      const formatter = new TableFormatter([
-        { header: 'Name' },
-        { header: 'Value' },
-      ]);
-
       const rows: TableRow[] = [{ Name: 'test' }];
 
-      const result = formatter.format(rows);
+      const result = formatTable(
+        [{ header: 'Name' }, { header: 'Value' }],
+        rows,
+      );
       const lines = result.split('\n');
 
       expect(lines[3]).toBe('│ test │       │');
     });
 
     it('should respect predefined column widths', () => {
-      const formatter = new TableFormatter([
-        { header: 'A', width: 10 },
-        { header: 'B', width: 15 },
-      ]);
-
       const rows: TableRow[] = [{ A: 'x', B: 'y' }];
 
-      const result = formatter.format(rows);
+      const result = formatTable(
+        [
+          { header: 'A', width: 10 },
+          { header: 'B', width: 15 },
+        ],
+        rows,
+      );
       const lines = result.split('\n');
 
       expect(lines[0]).toBe('┌────────────┬─────────────────┐');
     });
 
     it('should expand columns beyond predefined width if content is longer', () => {
-      const formatter = new TableFormatter([
-        { header: 'A', width: 3 },
-        { header: 'B' },
-      ]);
-
       const rows: TableRow[] = [{ A: 'verylongvalue', B: 'short' }];
 
-      const result = formatter.format(rows);
+      const result = formatTable(
+        [{ header: 'A', width: 3 }, { header: 'B' }],
+        rows,
+      );
       const lines = result.split('\n');
 
       expect(lines[3]).toContain('verylongvalue');
     });
 
     it('should handle three columns correctly', () => {
-      const formatter = new TableFormatter([
-        { header: 'Map' },
-        { header: 'Letters' },
-        { header: 'Path' },
-      ]);
-
       const rows: TableRow[] = [
         { Map: 'map1.txt', Letters: 'ABC', Path: '@-A-B-C-x' },
         { Map: 'map2.txt', Letters: 'XYZ', Path: '@-X-Y-Z-x' },
       ];
 
-      const result = formatter.format(rows);
+      const result = formatTable(
+        [{ header: 'Map' }, { header: 'Letters' }, { header: 'Path' }],
+        rows,
+      );
       const lines = result.split('\n');
 
       expect(lines.length).toBe(6);

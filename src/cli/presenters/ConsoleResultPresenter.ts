@@ -1,7 +1,7 @@
 import { injectable } from 'tsyringe';
 import { ResultPresenter } from '../../interfaces/ResultPresenter';
 import { SimulationResult } from '../../interfaces/domain';
-import { TableFormatter } from '../utils/TableFormatter';
+import { formatTable } from '../utils/formatTable';
 import { SimulationResultMap } from '../../interfaces/SimulationRunner';
 import { SimulationError, getErrorMessage } from '../../types/errors';
 
@@ -14,13 +14,6 @@ export class ConsoleResultPresenter implements ResultPresenter {
   }
 
   displayAllResults(results: SimulationResultMap): void {
-    const formatter = new TableFormatter([
-      { header: 'Map' },
-      { header: 'Letters' },
-      { header: 'Path' },
-      { header: 'Status' },
-    ]);
-
     const rows = Array.from(results.entries()).map(([mapName, result]) => {
       if (result.success) {
         return {
@@ -50,7 +43,17 @@ export class ConsoleResultPresenter implements ResultPresenter {
     });
 
     console.log('\nSimulation Results:');
-    console.log(formatter.format(rows));
+    console.log(
+      formatTable(
+        [
+          { header: 'Map' },
+          { header: 'Letters' },
+          { header: 'Path' },
+          { header: 'Status' },
+        ],
+        rows,
+      ),
+    );
     console.log(`\nSummary: ${successCount} succeeded, ${failureCount} failed`);
   }
 
