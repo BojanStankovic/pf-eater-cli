@@ -1,14 +1,14 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi, beforeEach, Mock } from 'vitest';
-import { DefaultSimulationRunner } from '../services/SimulationRunner';
-import { MapSolver } from '../../interfaces/MapSolver';
-import { ResultPresenter } from '../../interfaces/ResultPresenter';
-import { SimulationResult } from '../../interfaces/domain';
-import { Result } from '../../types/result';
-import { SimulationError } from '../../types/errors';
-import { SimulationResultMap } from '../../interfaces/SimulationRunner';
+import { DefaultSimulationRunner } from '@/services/SimulationRunner';
+import { MapSolver } from '@/interfaces/MapSolver';
+import { ResultPresenter } from '@/interfaces/ResultPresenter';
+import { SimulationResult } from '@/interfaces/domain';
+import { Result } from '@/types/result';
+import { SimulationError } from '@/types/errors';
+import { SimulationResultMap } from '@/interfaces/SimulationRunner';
 
-vi.mock('../../utils/fileSystemUtils', () => ({
+vi.mock('@/utils/fileSystemUtils', () => ({
   getMapFiles: vi.fn(() => ['map1.txt', 'map2.txt']),
 }));
 

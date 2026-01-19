@@ -1,6 +1,6 @@
 import { Coordinate, SimulationResult } from './domain';
-import { Result } from '../types/result';
-import { SimulationError } from '../types/errors';
+import { Result } from '@/types/result';
+import { SimulationError } from '@/types/errors';
 
 /**
  * Interface for map solver operations

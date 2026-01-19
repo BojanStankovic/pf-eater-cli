@@ -1,9 +1,9 @@
 import { injectable } from 'tsyringe';
-import { CellType } from '../types/enums';
-import { MapValidator } from '../interfaces/MapValidator';
-import { SimulationMap, Cell } from '../interfaces/domain';
-import { Result, Ok, Err } from '../types/result';
-import { ValidationError, createValidationError } from '../types/errors';
+import { CellType } from '@/types/enums';
+import { MapValidator } from '@/interfaces/MapValidator';
+import { SimulationMap, Cell } from '@/interfaces/domain';
+import { Result, Ok, Err } from '@/types/result';
+import { ValidationError, createValidationError } from '@/types/errors';
 
 const MapValidationRules = {
   allowedChars: [

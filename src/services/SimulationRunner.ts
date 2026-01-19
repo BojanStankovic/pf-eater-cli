@@ -1,17 +1,17 @@
 import { inject, injectable } from 'tsyringe';
-import { SimulationRunner, SimulationResultMap } from '../../interfaces/SimulationRunner';
-import { MapSolver } from '../../interfaces/MapSolver';
-import { ResultPresenter } from '../../interfaces/ResultPresenter';
-import { SimulationResult } from '../../interfaces/domain';
-import { getMapFiles } from '../../utils/fileSystemUtils';
-import { Result } from '../../types/result';
-import { SimulationError } from '../../types/errors';
+import { SimulationRunner, SimulationResultMap } from '@/interfaces/SimulationRunner';
+import { MapSolver } from '@/interfaces/MapSolver';
+import { ResultPresenter } from '@/interfaces/ResultPresenter';
+import { SimulationResult } from '@/interfaces/domain';
+import { getMapFiles } from '@/utils/fileSystemUtils';
+import { Result } from '@/types/result';
+import { SimulationError } from '@/types/errors';
 
 @injectable()
 export class DefaultSimulationRunner implements SimulationRunner {
   constructor(
-    @inject('IMapSolver') private readonly mapSolver: MapSolver,
-    @inject('IResultPresenter') private readonly presenter: ResultPresenter,
+    @inject('MapSolver') private readonly mapSolver: MapSolver,
+    @inject('ResultPresenter') private readonly presenter: ResultPresenter,
   ) {}
 
   async runSingle(

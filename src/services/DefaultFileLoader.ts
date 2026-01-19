@@ -4,15 +4,15 @@ import path from 'path';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { injectable } from 'tsyringe';
-import { FileLoader } from '../interfaces/FileLoader';
-import { findProjectRoot } from '../utils/fileSystemUtils';
-import { Result, Ok, Err } from '../types/result';
+import { FileLoader } from '@/interfaces/FileLoader';
+import { findProjectRoot } from '@/utils/fileSystemUtils';
+import { Result, Ok, Err } from '@/types/result';
 import {
   FileError,
   createFileNotFoundError,
   createFileEmptyError,
   createInvalidFileTypeError,
-} from '../types/errors';
+} from '@/types/errors';
 
 /**
  * Loads files from the file system

@@ -1,19 +1,19 @@
 {
-  "name": "pf-eater-cli",
+  "name": "letter-eater-cli",
   "version": "1.0.0",
   "description": "",
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "tsx src/cli/index.ts",
-    "build": "tsup src/cli/index.ts --format esm --dts",
+    "dev": "tsx src/index.ts",
+    "build": "tsup src/index.ts --format esm --dts",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "lint": "eslint src/**/*.ts",
     "format": "prettier --write src/**/*.ts"
   },
   "bin": {
-    "pathfinder": "./dist/index.js"
+    "letter-eater": "./dist/index.js"
   },
   "keywords": [],
   "author": "",
