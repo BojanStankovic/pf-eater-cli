@@ -1,7 +1,7 @@
 import { Command } from 'commander';
-import { container } from '../../di/container';
-import { SimulationRunner } from '../../interfaces/SimulationRunner';
-import { ResultPresenter } from '../../interfaces/ResultPresenter';
+import { container } from '../di/container';
+import { SimulationRunner } from '../interfaces/SimulationRunner';
+import { ResultPresenter } from '../interfaces/ResultPresenter';
 
 interface EatCommandOptions {
   map?: string;
@@ -35,7 +35,7 @@ export function createEatCommand(): Command {
     )
     .option('-a, --all', 'Simulate all maps from the maps directory')
     .action(async (options: EatCommandOptions) => {
-      const presenter = container.resolve<ResultPresenter>('IResultPresenter');
+      const presenter = container.resolve<ResultPresenter>('ResultPresenter');
 
       const validationError = validateOptions(options);
       if (validationError) {
@@ -43,7 +43,7 @@ export function createEatCommand(): Command {
         process.exit(1);
       }
 
-      const runner = container.resolve<SimulationRunner>('ISimulationRunner');
+      const runner = container.resolve<SimulationRunner>('SimulationRunner');
 
       if (options.all) {
         await runner.runAll();

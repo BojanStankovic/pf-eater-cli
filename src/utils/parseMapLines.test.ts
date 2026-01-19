@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseMapLines } from './mapParser';
+import { parseMapLines } from './parseMapLines';
 import { CellType } from '../types/enums';
 
 describe('parseMapLines', () => {

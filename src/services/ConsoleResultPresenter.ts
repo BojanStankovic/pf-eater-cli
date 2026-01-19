@@ -1,9 +1,9 @@
 import { injectable } from 'tsyringe';
-import { ResultPresenter } from '../../interfaces/ResultPresenter';
-import { SimulationResult } from '../../interfaces/domain';
+import { ResultPresenter } from '../interfaces/ResultPresenter';
+import { SimulationResult } from '../interfaces/domain';
 import { formatTable } from '../utils/formatTable';
-import { SimulationResultMap } from '../../interfaces/SimulationRunner';
-import { SimulationError, getErrorMessage } from '../../types/errors';
+import { SimulationResultMap } from '../interfaces/SimulationRunner';
+import { SimulationError, getErrorMessage } from '../types/errors';
 
 @injectable()
 export class ConsoleResultPresenter implements ResultPresenter {

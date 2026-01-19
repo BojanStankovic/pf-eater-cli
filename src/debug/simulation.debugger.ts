@@ -3,7 +3,7 @@ import { MapSolver } from '../interfaces/MapSolver';
 import { getMapFiles } from '../utils/fileSystemUtils';
 
 async function main() {
-  const mapSolver = container.resolve<MapSolver>('IMapSolver');
+  const mapSolver = container.resolve<MapSolver>('MapSolver');
 
   // Simulate a single map file
   // await mapSolver.simulate('valid_map_04.txt');

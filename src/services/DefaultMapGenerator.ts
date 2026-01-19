@@ -3,15 +3,15 @@ import { MapGenerator } from '../interfaces/MapGenerator';
 import { FileLoader } from '../interfaces/FileLoader';
 import { MapValidator } from '../interfaces/MapValidator';
 import { SimulationMap } from '../interfaces/domain';
-import { parseMapLines } from '../utils/mapParser';
+import { parseMapLines } from '../utils/parseMapLines';
 import { Result, Ok } from '../types/result';
 import { FileError, ValidationError } from '../types/errors';
 
 @injectable()
 export class DefaultMapGenerator implements MapGenerator {
   constructor(
-    @inject('IFileLoader') private readonly fileLoader: FileLoader,
-    @inject('IMapValidator') private readonly mapValidator: MapValidator,
+    @inject('FileLoader') private readonly fileLoader: FileLoader,
+    @inject('MapValidator') private readonly mapValidator: MapValidator,
   ) {}
 
   /**
