@@ -1,5 +1,4 @@
-import { IMap } from '../core/data-structures/interfaces/IMap';
-import { ICell } from '../core/data-structures/interfaces/ICell';
+import { SimulationMap, Cell } from '../interfaces/domain';
 import { CellType } from '../types/enums';
 
 /**
@@ -7,8 +6,8 @@ import { CellType } from '../types/enums';
  * @param lines - Array of strings representing map rows
  * @returns IMap object with populated cells, coordinates, start, and end
  */
-export function parseMapLines(lines: string[]): IMap {
-  const map: IMap = {
+export function parseMapLines(lines: string[]): SimulationMap {
+  const map: SimulationMap = {
     // Width is the length of the longest line
     width: lines.length > 0 ? Math.max(...lines.map((line) => line.length)) : 0,
     height: lines.length,
@@ -20,7 +19,7 @@ export function parseMapLines(lines: string[]): IMap {
             type: char as CellType,
             isLetter: char.match(/[A-Z]/) !== null,
             isVisited: false,
-          }) as ICell,
+          }) as Cell,
       ),
     ),
     start: { x: -1, y: -1 },

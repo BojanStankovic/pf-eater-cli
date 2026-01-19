@@ -1,9 +1,9 @@
 import { container } from '../di/container';
-import { IMapSolver } from '../core/map-solver/IMapSolver';
+import { MapSolver } from '../interfaces/MapSolver';
 import { getMapFiles } from '../utils/fileSystemUtils';
 
 async function main() {
-  const mapSolver = container.resolve<IMapSolver>('IMapSolver');
+  const mapSolver = container.resolve<MapSolver>('IMapSolver');
 
   // Simulate a single map file
   // await mapSolver.simulate('valid_map_04.txt');

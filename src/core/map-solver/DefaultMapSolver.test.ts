@@ -1,13 +1,13 @@
 import 'reflect-metadata';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { container } from '../../di/container';
-import { IMapSolver } from './IMapSolver';
+import { MapSolver } from '../../interfaces/MapSolver';
 
 describe('MapSolver', () => {
-  let solver: IMapSolver;
+  let solver: MapSolver;
 
   beforeEach(() => {
-    solver = container.resolve<IMapSolver>('IMapSolver');
+    solver = container.resolve<MapSolver>('IMapSolver');
   });
 
   describe('simulateWithoutDisplay', () => {

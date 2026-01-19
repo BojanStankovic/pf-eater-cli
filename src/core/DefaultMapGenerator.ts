@@ -1,17 +1,17 @@
 import { injectable, inject } from 'tsyringe';
-import { IMapGenerator } from './IMapGenerator';
-import { IFileLoader } from '../io/IFileLoader';
-import { IMapValidator } from '../validation/IMapValidator';
-import { IMap } from './data-structures/interfaces/IMap';
-import { parseMapLines } from '../utils/MapParser';
-import { Result, Ok } from './types/Result';
-import { FileError, ValidationError } from './types/AppError';
+import { MapGenerator } from '../interfaces/MapGenerator';
+import { FileLoader } from '../interfaces/FileLoader';
+import { MapValidator } from '../interfaces/MapValidator';
+import { SimulationMap } from '../interfaces/domain';
+import { parseMapLines } from '../utils/mapParser';
+import { Result, Ok } from '../types/result';
+import { FileError, ValidationError } from '../types/errors';
 
 @injectable()
-export class MapGenerator implements IMapGenerator {
+export class DefaultMapGenerator implements MapGenerator {
   constructor(
-    @inject('IFileLoader') private readonly fileLoader: IFileLoader,
-    @inject('IMapValidator') private readonly mapValidator: IMapValidator,
+    @inject('IFileLoader') private readonly fileLoader: FileLoader,
+    @inject('IMapValidator') private readonly mapValidator: MapValidator,
   ) {}
 
   /**
@@ -19,7 +19,7 @@ export class MapGenerator implements IMapGenerator {
    */
   async generateMap(
     fileName: string,
-  ): Promise<Result<IMap, FileError | ValidationError>> {
+  ): Promise<Result<SimulationMap, FileError | ValidationError>> {
     // Load file content
     const fileResult = await this.fileLoader.loadFile(fileName);
 

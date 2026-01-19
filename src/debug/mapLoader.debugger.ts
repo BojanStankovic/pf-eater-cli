@@ -1,12 +1,20 @@
 import { container } from '../di/container';
-import { IMapGenerator } from '../core/IMapGenerator';
+import { MapGenerator } from '../interfaces/MapGenerator';
 
 async function main() {
-  const mapGenerator = container.resolve<IMapGenerator>('IMapGenerator');
+  const mapGenerator = container.resolve<MapGenerator>('IMapGenerator');
 
   try {
-    const map = await mapGenerator.generateMap('valid_map_01.txt');
-    console.log('Map loaded successfully!');
+    const mapResult = await mapGenerator.generateMap('valid_map_01.txt');
+    
+    if (!mapResult.success) {
+      console.error(mapResult.error);
+      return;
+    }
+
+    const map = mapResult.value;
+
+    console.log('Map generated successfully!');
     console.log('\n');
     console.log('Map dimensions:', map.height, 'rows');
     console.log('\n');

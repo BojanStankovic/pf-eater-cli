@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ConsoleResultPresenter } from '../presenters/ConsoleResultPresenter';
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
-import { SimulationResultMap } from '../services/ISimulationRunner';
-import { SimulationError } from '../../core/types/AppError';
+import { SimulationResult } from '../../interfaces/domain';
+import { SimulationResultMap } from '../../interfaces/SimulationRunner';
+import { SimulationError } from '../../types/errors';
 
 describe('ConsoleResultPresenter', () => {
   let presenter: ConsoleResultPresenter;
@@ -18,7 +18,7 @@ describe('ConsoleResultPresenter', () => {
 
   describe('displaySingleResult', () => {
     it('should display the map name and result', () => {
-      const result: ISimulationResult = {
+      const result: SimulationResult = {
         letters: ['A', 'B', 'C'],
         path: ['@', '-', 'A', '-', 'B', '-', 'C', '-', 'x'],
       };
@@ -33,7 +33,7 @@ describe('ConsoleResultPresenter', () => {
     });
 
     it('should handle empty letters array', () => {
-      const result: ISimulationResult = {
+      const result: SimulationResult = {
         letters: [],
         path: ['@', '-', 'x'],
       };
@@ -134,16 +134,6 @@ describe('ConsoleResultPresenter', () => {
 
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         'Error [MAP_ERROR]: invalid-map.txt',
-      );
-    });
-  });
-
-  describe('displayProgress', () => {
-    it('should display progress information', () => {
-      presenter.displayProgress(3, 10, 'current-map.txt');
-
-      expect(consoleSpy).toHaveBeenCalledWith(
-        '[3/10] Processing current-map.txt...',
       );
     });
   });

@@ -1,11 +1,11 @@
-import { Result } from '../core/types/Result';
-import { FileError } from '../core/types/AppError';
+import { Result } from '../types/result';
+import { FileError } from '../types/errors';
 
 /**
  * Interface for file loading operations
  * Used for dependency injection and testing
  */
-export interface IFileLoader {
+export interface FileLoader {
   /**
    * Loads a file from the ./maps directory
    * @param fileName - The name of the file

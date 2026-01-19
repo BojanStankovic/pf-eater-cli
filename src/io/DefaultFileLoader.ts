@@ -4,22 +4,22 @@ import path from 'path';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { injectable } from 'tsyringe';
-import { IFileLoader } from './IFileLoader';
+import { FileLoader } from '../interfaces/FileLoader';
 import { findProjectRoot } from '../utils/fileSystemUtils';
-import { Result, Ok, Err } from '../core/types/Result';
+import { Result, Ok, Err } from '../types/result';
 import {
   FileError,
   createFileNotFoundError,
   createFileEmptyError,
   createInvalidFileTypeError,
-} from '../core/types/AppError';
+} from '../types/errors';
 
 /**
  * Loads files from the file system
  * Single responsibility: file I/O operations only
  */
 @injectable()
-export class FileLoader implements IFileLoader {
+export class DefaultFileLoader implements FileLoader {
   /**
    * Loads a file from the ./maps directory. The file must be a txt file.
    * This needs to work on Windows, Linux and macOS.

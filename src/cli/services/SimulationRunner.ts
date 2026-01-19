@@ -1,23 +1,23 @@
 import { inject, injectable } from 'tsyringe';
-import { ISimulationRunner, SimulationResultMap } from './ISimulationRunner';
-import { IMapSolver } from '../../core/map-solver/IMapSolver';
-import { IResultPresenter } from '../presenters/IResultPresenter';
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
+import { SimulationRunner, SimulationResultMap } from '../../interfaces/SimulationRunner';
+import { MapSolver } from '../../interfaces/MapSolver';
+import { ResultPresenter } from '../../interfaces/ResultPresenter';
+import { SimulationResult } from '../../interfaces/domain';
 import { getMapFiles } from '../../utils/fileSystemUtils';
-import { Result } from '../../core/types/Result';
-import { SimulationError } from '../../core/types/AppError';
+import { Result } from '../../types/result';
+import { SimulationError } from '../../types/errors';
 
 @injectable()
-export class SimulationRunner implements ISimulationRunner {
+export class DefaultSimulationRunner implements SimulationRunner {
   constructor(
-    @inject('IMapSolver') private readonly mapSolver: IMapSolver,
-    @inject('IResultPresenter') private readonly presenter: IResultPresenter,
+    @inject('IMapSolver') private readonly mapSolver: MapSolver,
+    @inject('IResultPresenter') private readonly presenter: ResultPresenter,
   ) {}
 
   async runSingle(
     mapFileName: string,
     displaySimulation: boolean,
-  ): Promise<Result<ISimulationResult, SimulationError>> {
+  ): Promise<Result<SimulationResult, SimulationError>> {
     const result = displaySimulation
       ? await this.mapSolver.simulate(mapFileName)
       : await this.mapSolver.simulateWithoutDisplay(mapFileName);
@@ -35,7 +35,6 @@ export class SimulationRunner implements ISimulationRunner {
 
     for (let i = 0; i < mapFiles.length; i++) {
       const mapFile = mapFiles[i];
-      this.presenter.displayProgress(i + 1, mapFiles.length, mapFile);
 
       const result = await this.mapSolver.simulateWithoutDisplay(mapFile);
       results.set(mapFile, result);

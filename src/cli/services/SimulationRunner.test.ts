@@ -1,23 +1,23 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi, beforeEach, Mock } from 'vitest';
-import { SimulationRunner } from '../services/SimulationRunner';
-import { IMapSolver } from '../../core/map-solver/IMapSolver';
-import { IResultPresenter } from '../presenters/IResultPresenter';
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
-import { Result } from '../../core/types/Result';
-import { SimulationError } from '../../core/types/AppError';
-import { SimulationResultMap } from '../services/ISimulationRunner';
+import { DefaultSimulationRunner } from '../services/SimulationRunner';
+import { MapSolver } from '../../interfaces/MapSolver';
+import { ResultPresenter } from '../../interfaces/ResultPresenter';
+import { SimulationResult } from '../../interfaces/domain';
+import { Result } from '../../types/result';
+import { SimulationError } from '../../types/errors';
+import { SimulationResultMap } from '../../interfaces/SimulationRunner';
 
 vi.mock('../../utils/fileSystemUtils', () => ({
   getMapFiles: vi.fn(() => ['map1.txt', 'map2.txt']),
 }));
 
 describe('SimulationRunner', () => {
-  let runner: SimulationRunner;
-  let mockMapSolver: IMapSolver;
-  let mockPresenter: IResultPresenter;
-  let mockResult: ISimulationResult;
-  let mockSuccessResult: Result<ISimulationResult, SimulationError>;
+  let runner: DefaultSimulationRunner;
+  let mockMapSolver: MapSolver;
+  let mockPresenter: ResultPresenter;
+  let mockResult: SimulationResult;
+  let mockSuccessResult: Result<SimulationResult, SimulationError>;
 
   beforeEach(() => {
     mockResult = {
@@ -38,10 +38,9 @@ describe('SimulationRunner', () => {
       displaySingleResult: vi.fn(),
       displayAllResults: vi.fn(),
       displayError: vi.fn(),
-      displayProgress: vi.fn(),
     };
 
-    runner = new SimulationRunner(mockMapSolver, mockPresenter);
+    runner = new DefaultSimulationRunner(mockMapSolver, mockPresenter);
   });
 
   describe('runSingle', () => {
@@ -110,21 +109,6 @@ describe('SimulationRunner', () => {
         'map2.txt',
       );
       expect(mockMapSolver.simulateWithoutDisplay).toHaveBeenCalledTimes(2);
-    });
-
-    it('should display progress for each map', async () => {
-      await runner.runAll();
-
-      expect(mockPresenter.displayProgress).toHaveBeenCalledWith(
-        1,
-        2,
-        'map1.txt',
-      );
-      expect(mockPresenter.displayProgress).toHaveBeenCalledWith(
-        2,
-        2,
-        'map2.txt',
-      );
     });
 
     it('should call presenter to display all results', async () => {

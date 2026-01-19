@@ -1,13 +1,13 @@
 import { injectable } from 'tsyringe';
-import { IResultPresenter } from './IResultPresenter';
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
+import { ResultPresenter } from '../../interfaces/ResultPresenter';
+import { SimulationResult } from '../../interfaces/domain';
 import { TableFormatter } from '../utils/TableFormatter';
-import { SimulationResultMap } from '../services/ISimulationRunner';
-import { SimulationError, getErrorMessage } from '../../core/types/AppError';
+import { SimulationResultMap } from '../../interfaces/SimulationRunner';
+import { SimulationError, getErrorMessage } from '../../types/errors';
 
 @injectable()
-export class ConsoleResultPresenter implements IResultPresenter {
-  displaySingleResult(mapName: string, result: ISimulationResult): void {
+export class ConsoleResultPresenter implements ResultPresenter {
+  displaySingleResult(mapName: string, result: SimulationResult): void {
     console.log(`Simulation completed for: ${mapName}`);
     console.log(`Letters collected: ${result.letters.join('')}`);
     console.log(`Path taken: ${result.path.join('')}`);
@@ -57,9 +57,5 @@ export class ConsoleResultPresenter implements IResultPresenter {
   displayError(mapName: string, error: SimulationError): void {
     console.error(`Error [${error.type}]: ${mapName}`);
     console.error(`  ${getErrorMessage(error)}`);
-  }
-
-  displayProgress(current: number, total: number, mapName: string): void {
-    console.log(`[${current}/${total}] Processing ${mapName}...`);
   }
 }

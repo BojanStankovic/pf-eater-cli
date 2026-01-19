@@ -1,12 +1,11 @@
-import { ISimulationResult } from '../data-structures/interfaces/ISimulationResult';
-import { ICoordinate } from '../data-structures/interfaces/ICoordinate';
-import { Result } from '../types/Result';
-import { SimulationError } from '../types/AppError';
+import { Coordinate, SimulationResult } from './domain';
+import { Result } from '../types/result';
+import { SimulationError } from '../types/errors';
 
 /**
  * Interface for map solver operations
  */
-export interface IMapSolver {
+export interface MapSolver {
   /**
    * Simulates the map and renders the simulation
    * @param mapFileName - The name of the map file to simulate
@@ -14,7 +13,7 @@ export interface IMapSolver {
    */
   simulate(
     mapFileName: string,
-  ): Promise<Result<ISimulationResult, SimulationError>>;
+  ): Promise<Result<SimulationResult, SimulationError>>;
 
   /**
    * Simulates the map without rendering the simulation
@@ -23,17 +22,17 @@ export interface IMapSolver {
    */
   simulateWithoutDisplay(
     mapFileName: string,
-  ): Promise<Result<ISimulationResult, SimulationError>>;
+  ): Promise<Result<SimulationResult, SimulationError>>;
 
   /**
    * Gets the current position of the path navigator (the robot emoji)
    * @returns The current position of the path navigator (the robot emoji)
    */
-  getCurrentPosition(): ICoordinate;
+  getCurrentPosition(): Coordinate;
 
   /**
    * Gets the result of the simulation
    * @returns The result of the simulation
    */
-  getResult(): ISimulationResult;
+  getResult(): SimulationResult;
 }

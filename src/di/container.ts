@@ -1,11 +1,11 @@
 import 'reflect-metadata';
 import { container } from 'tsyringe';
-import { MapValidator } from '../validation/mapValidator';
-import { FileLoader } from '../io/FileLoader';
-import { MapGenerator } from '../core/MapGenerator';
-import { MapSolver } from '../core/map-solver/MapSolver';
+import { DefaultMapValidator } from '../validation/DefaultMapValidator';
+import { DefaultFileLoader } from '../io/DefaultFileLoader';
+import { DefaultMapGenerator } from '../core/DefaultMapGenerator';
+import { DefaultMapSolver } from '../core/map-solver/DefaultMapSolver';
 import { ConsoleResultPresenter } from '../cli/presenters/ConsoleResultPresenter';
-import { SimulationRunner } from '../cli/services/SimulationRunner';
+import { DefaultSimulationRunner } from '../cli/services/SimulationRunner';
 
 /**
  * DI Container configuration
@@ -15,11 +15,11 @@ import { SimulationRunner } from '../cli/services/SimulationRunner';
 
 // Register interface implementations
 // This allows injecting via interface tokens for better testability
-container.register('IMapValidator', { useClass: MapValidator });
-container.register('IFileLoader', { useClass: FileLoader });
-container.register('IMapGenerator', { useClass: MapGenerator });
-container.register('IMapSolver', { useClass: MapSolver });
+container.register('IMapValidator', { useClass: DefaultMapValidator });
+container.register('IFileLoader', { useClass: DefaultFileLoader });
+container.register('IMapGenerator', { useClass: DefaultMapGenerator });
+container.register('IMapSolver', { useClass: DefaultMapSolver });
 container.register('IResultPresenter', { useClass: ConsoleResultPresenter });
-container.register('ISimulationRunner', { useClass: SimulationRunner });
+container.register('ISimulationRunner', { useClass: DefaultSimulationRunner });
 
 export { container };
