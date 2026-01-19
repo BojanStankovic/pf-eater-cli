@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
-import { createEatCommand } from './commands/eat.command';
+import { createEatCommand } from './commands/eatCommand';
 
 const program = new Command();
 
