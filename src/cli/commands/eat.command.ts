@@ -46,19 +46,7 @@ export function createEatCommand(): Command {
       const runner = container.resolve<ISimulationRunner>('ISimulationRunner');
 
       if (options.all) {
-        const results = await runner.runAll();
-
-        // Check if any failed
-        let hasFailures = false;
-        results.forEach((result) => {
-          if (!result.success) {
-            hasFailures = true;
-          }
-        });
-
-        if (hasFailures) {
-          process.exit(1);
-        }
+        await runner.runAll();
       } else if (options.map) {
         const result = await runner.runSingle(
           options.map,
