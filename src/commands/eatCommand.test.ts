@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { validateOptions, EatCommandOptions } from './eat.command';
+import { validateOptions, EatCommandOptions } from './eatCommand';
 
-describe('eat.command', () => {
+describe('eatCommand', () => {
   describe('validateOptions', () => {
     it('should return error when both --map and --all are specified', () => {
       const options: EatCommandOptions = {
