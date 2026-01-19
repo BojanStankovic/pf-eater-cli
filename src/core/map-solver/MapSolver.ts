@@ -17,6 +17,7 @@ import {
 @injectable()
 export class MapSolver implements IMapSolver {
   private stuckError: SimulationError | null = null;
+  private stuckReason: string | undefined = undefined;
 
   constructor(
     @inject('IMapGenerator') private readonly mapGenerator: IMapGenerator,
@@ -92,6 +93,7 @@ export class MapSolver implements IMapSolver {
     this.simulationResult = { letters: [], path: [] };
     this.isFinished = false;
     this.stuckError = null;
+    this.stuckReason = undefined;
 
     const mapResult = await this.mapGenerator.generateMap(mapFileName);
     if (!mapResult.success) {
@@ -112,6 +114,7 @@ export class MapSolver implements IMapSolver {
       this.stuckError = createStuckError(
         this.currentPosition.x,
         this.currentPosition.y,
+        this.stuckReason,
       );
       return;
     }
@@ -162,16 +165,16 @@ export class MapSolver implements IMapSolver {
     }
 
     // Out of the valid candidates, return the one that keeps the direction
-    // of the movement consistent by checking the previous position and the current position.
-    // If the previous position and the current position are in the same row, return the one
-    // that keeps the direction of the movement consistent.
-    // If the previous position and the current position are in the same column, return the one
-    // that keeps the direction of the movement consistent.
-    // If this is the start of the path, return the first valid candidate.
+    // of the movement.
+    // Branching = ambiguous turn (unsolvable)
     if (
       this.currentPosition.x === this.map.start.x &&
       this.currentPosition.y === this.map.start.y
     ) {
+      if (validCandidates.length > 1) {
+        this.stuckReason = 'branching';
+        return null;
+      }
       return validCandidates[0];
     }
 
@@ -200,8 +203,12 @@ export class MapSolver implements IMapSolver {
 
       // At the turn, there must be exactly ONE valid turn option
       // Zero options = nowhere to turn (unsolvable)
-      // Multiple options = ambiguous turn (unsolvable)
-      if (turnCandidates.length !== 1) {
+      // Branching = ambiguous turn (unsolvable)
+      if (turnCandidates.length === 0) {
+        return null;
+      }
+      if (turnCandidates.length > 1) {
+        this.stuckReason = 'branching';
         return null;
       }
 
@@ -290,12 +297,3 @@ export class MapSolver implements IMapSolver {
     return new Promise((resolve) => setTimeout(resolve, ms));
   }
 }
-
-// Path Navigator Rules:
-// The path must be connected from the start to the end.
-// The path starts at the start cell.
-// The '-' and '|' characters are the path characters.
-// The '+' character is the intersection character.
-// The food can be on the intersection or on the path, but not on the start or end cell.
-// The path direction is maintained unless it hits an intersection.
-// The path can't have branches, it can only go straight or turn at an intersection.

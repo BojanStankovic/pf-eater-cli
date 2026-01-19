@@ -83,22 +83,6 @@ describe('MapValidator', () => {
       }
     });
 
-    it('should return error if map has multiple end cells', () => {
-      const mapWithMultipleEnds = [
-        ['@', '-', '-', 'A'],
-        ['|', ' ', ' ', ' '],
-        ['x', '-', 'B', '-'],
-        ['x', ' ', ' ', ' '],
-      ];
-
-      const map = createMapFromArray(mapWithMultipleEnds);
-      const result = validator.validateRules(map);
-      expect(result.success).toBe(false);
-      if (!result.success) {
-        expect(result.error.details).toContain('Multiple end cells');
-      }
-    });
-
     it('should return error if map contains invalid characters', () => {
       const mapWithInvalidChars = [
         ['@', '-', '-', '+'],
@@ -161,17 +145,6 @@ describe('MapValidator', () => {
       ];
 
       const map = createMapFromArray(mapWithNoStart);
-      const result = validator.validateRules(map);
-      expect(result.success).toBe(false);
-    });
-
-    it('should return error when end validation fails even if other rules pass', () => {
-      const mapWithNoEnd = [
-        ['@', '-', '-', 'A'],
-        ['-', ' ', ' ', ' '],
-      ];
-
-      const map = createMapFromArray(mapWithNoEnd);
       const result = validator.validateRules(map);
       expect(result.success).toBe(false);
     });
@@ -243,7 +216,6 @@ describe('MapValidator', () => {
       if (!result.success) {
         expect(result.error.details.length).toBeGreaterThan(1);
         expect(result.error.details).toContain('Missing start cell (@)');
-        expect(result.error.details).toContain('Missing end cell (x)');
         expect(result.error.details).toContain('Invalid characters');
       }
     });

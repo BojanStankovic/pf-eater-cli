@@ -39,10 +39,16 @@ export const createValidationError = (details: string[]): ValidationError => ({
   message: details.join('; '),
 });
 
-export const createStuckError = (x: number, y: number): SimulationError => ({
+export const createStuckError = (
+  x: number,
+  y: number,
+  reason?: string,
+): SimulationError => ({
   type: 'STUCK',
   position: { x, y },
-  message: `Stuck at [${x}, ${y}]`,
+  message: reason
+    ? `Stuck at [${x}, ${y}] due to ${reason}`
+    : `Stuck at [${x}, ${y}]`,
 });
 
 export const createMapError = (

@@ -96,9 +96,6 @@ export class MapValidator implements IMapValidator {
     if (endCount < MapValidationRules.requiredEndCount) {
       return 'Missing end cell (x)';
     }
-    if (endCount > MapValidationRules.requiredEndCount) {
-      return 'Multiple end cells';
-    }
     return null;
   }
 
