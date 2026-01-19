@@ -1,13 +1,13 @@
 import { injectable } from 'tsyringe';
 import { IResultPresenter } from './IResultPresenter';
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
+import { SimulationResult } from '../../types/domain';
 import { TableFormatter } from '../utils/TableFormatter';
 import { SimulationResultMap } from '../services/ISimulationRunner';
 import { SimulationError, getErrorMessage } from '../../types/errors';
 
 @injectable()
 export class ConsoleResultPresenter implements IResultPresenter {
-  displaySingleResult(mapName: string, result: ISimulationResult): void {
+  displaySingleResult(mapName: string, result: SimulationResult): void {
     console.log(`Simulation completed for: ${mapName}`);
     console.log(`Letters collected: ${result.letters.join('')}`);
     console.log(`Path taken: ${result.path.join('')}`);

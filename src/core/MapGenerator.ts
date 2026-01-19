@@ -2,7 +2,7 @@ import { injectable, inject } from 'tsyringe';
 import { IMapGenerator } from './IMapGenerator';
 import { IFileLoader } from '../io/IFileLoader';
 import { IMapValidator } from '../validation/IMapValidator';
-import { IMap } from './data-structures/interfaces/IMap';
+import { SimulationMap } from '../types/domain';
 import { parseMapLines } from '../utils/mapParser';
 import { Result, Ok } from '../types/result';
 import { FileError, ValidationError } from '../types/errors';
@@ -19,7 +19,7 @@ export class MapGenerator implements IMapGenerator {
    */
   async generateMap(
     fileName: string,
-  ): Promise<Result<IMap, FileError | ValidationError>> {
+  ): Promise<Result<SimulationMap, FileError | ValidationError>> {
     // Load file content
     const fileResult = await this.fileLoader.loadFile(fileName);
 

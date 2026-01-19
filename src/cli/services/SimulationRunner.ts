@@ -2,7 +2,7 @@ import { inject, injectable } from 'tsyringe';
 import { ISimulationRunner, SimulationResultMap } from './ISimulationRunner';
 import { IMapSolver } from '../../core/map-solver/IMapSolver';
 import { IResultPresenter } from '../presenters/IResultPresenter';
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
+import { SimulationResult } from '../../types/domain';
 import { getMapFiles } from '../../utils/fileSystemUtils';
 import { Result } from '../../types/result';
 import { SimulationError } from '../../types/errors';
@@ -17,7 +17,7 @@ export class SimulationRunner implements ISimulationRunner {
   async runSingle(
     mapFileName: string,
     displaySimulation: boolean,
-  ): Promise<Result<ISimulationResult, SimulationError>> {
+  ): Promise<Result<SimulationResult, SimulationError>> {
     const result = displaySimulation
       ? await this.mapSolver.simulate(mapFileName)
       : await this.mapSolver.simulateWithoutDisplay(mapFileName);

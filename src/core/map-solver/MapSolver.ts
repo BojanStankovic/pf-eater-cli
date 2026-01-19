@@ -1,12 +1,9 @@
 import { inject } from 'tsyringe';
-import { IMap } from '../data-structures/interfaces/IMap';
+import { SimulationMap, Coordinate, SimulationResult, Cell } from '../../types/domain';
+import { CellType } from '../../types/enums';
 import { IMapSolver } from './IMapSolver';
 import { injectable } from 'tsyringe';
-import { ICoordinate } from '../data-structures/interfaces/ICoordinate';
-import { ISimulationResult } from '../data-structures/interfaces/ISimulationResult';
-import { CellType } from '../../types/enums';
 import { IMapGenerator } from '../IMapGenerator';
-import { ICell } from '../data-structures/interfaces/ICell';
 import { Result, Ok, Err } from '../../types/result';
 import {
   SimulationError,
@@ -21,14 +18,14 @@ export class MapSolver implements IMapSolver {
 
   constructor(
     @inject('IMapGenerator') private readonly mapGenerator: IMapGenerator,
-    private simulationResult: ISimulationResult = {
+    private simulationResult: SimulationResult = {
       letters: [],
       path: [],
     },
-    private currentPosition: ICoordinate = { x: -1, y: -1 },
-    private previousPosition: ICoordinate = { x: -1, y: -1 },
+    private currentPosition: Coordinate = { x: -1, y: -1 },
+    private previousPosition: Coordinate = { x: -1, y: -1 },
     private isFinished: boolean = false,
-    private map: IMap = {
+    private map: SimulationMap = {
       width: -1,
       height: -1,
       cells: [],
@@ -39,7 +36,7 @@ export class MapSolver implements IMapSolver {
 
   public async simulate(
     mapFileName: string,
-  ): Promise<Result<ISimulationResult, SimulationError>> {
+  ): Promise<Result<SimulationResult, SimulationError>> {
     const initResult = await this.initialize(mapFileName);
     if (!initResult.success) {
       return initResult;
@@ -61,7 +58,7 @@ export class MapSolver implements IMapSolver {
 
   public async simulateWithoutDisplay(
     mapFileName: string,
-  ): Promise<Result<ISimulationResult, SimulationError>> {
+  ): Promise<Result<SimulationResult, SimulationError>> {
     const initResult = await this.initialize(mapFileName);
     if (!initResult.success) {
       return initResult;
@@ -78,17 +75,17 @@ export class MapSolver implements IMapSolver {
     return Ok(this.simulationResult);
   }
 
-  public getCurrentPosition(): ICoordinate {
+  public getCurrentPosition(): Coordinate {
     return this.currentPosition;
   }
 
-  public getResult(): ISimulationResult {
+  public getResult(): SimulationResult {
     return this.simulationResult;
   }
 
   private async initialize(
     mapFileName: string,
-  ): Promise<Result<ISimulationResult, SimulationError>> {
+  ): Promise<Result<SimulationResult, SimulationError>> {
     // Reset state for reusability
     this.simulationResult = { letters: [], path: [] };
     this.isFinished = false;
@@ -134,7 +131,7 @@ export class MapSolver implements IMapSolver {
     }
   }
 
-  private findNextMove(): ICoordinate | null {
+  private findNextMove(): Coordinate | null {
     const { x, y } = this.currentPosition;
     // Look Up, Right, Down, Left!
     // We can't have negative coordinates or coordinates greater than the map width or height,
@@ -152,7 +149,7 @@ export class MapSolver implements IMapSolver {
         coord.y < this.map.height,
     );
 
-    const validCandidates: ICoordinate[] = [];
+    const validCandidates: Coordinate[] = [];
     for (const candidate of allCandidates) {
       const isValid = this.isValidMove(candidate);
       if (isValid) {
@@ -183,7 +180,7 @@ export class MapSolver implements IMapSolver {
     // At an intersection, the robot MUST turn (cannot go straight)
     if (currentCell?.type === CellType.Turn) {
       // Find candidates that represent a turn (perpendicular to current direction)
-      const turnCandidates: ICoordinate[] = [];
+      const turnCandidates: Coordinate[] = [];
 
       if (this.previousPosition.x === this.currentPosition.x) {
         // Currently moving vertically, must turn horizontally
@@ -236,7 +233,7 @@ export class MapSolver implements IMapSolver {
     return null;
   }
 
-  private isValidMove(cellCoord: ICoordinate): boolean {
+  private isValidMove(cellCoord: Coordinate): boolean {
     const cell = this.getCellFromCoordinates(cellCoord);
     if (!cell) {
       return false;
@@ -260,7 +257,7 @@ export class MapSolver implements IMapSolver {
     );
   }
 
-  private getCellFromCoordinates(coord: ICoordinate): ICell | null {
+  private getCellFromCoordinates(coord: Coordinate): Cell | null {
     return this.map.cells[coord.y][coord.x];
   }
 

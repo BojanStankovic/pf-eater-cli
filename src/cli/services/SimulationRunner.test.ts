@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, Mock } from 'vitest';
 import { SimulationRunner } from '../services/SimulationRunner';
 import { IMapSolver } from '../../core/map-solver/IMapSolver';
 import { IResultPresenter } from '../presenters/IResultPresenter';
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
+import { SimulationResult } from '../../types/domain';
 import { Result } from '../../types/result';
 import { SimulationError } from '../../types/errors';
 import { SimulationResultMap } from '../services/ISimulationRunner';
@@ -16,8 +16,8 @@ describe('SimulationRunner', () => {
   let runner: SimulationRunner;
   let mockMapSolver: IMapSolver;
   let mockPresenter: IResultPresenter;
-  let mockResult: ISimulationResult;
-  let mockSuccessResult: Result<ISimulationResult, SimulationError>;
+  let mockResult: SimulationResult;
+  let mockSuccessResult: Result<SimulationResult, SimulationError>;
 
   beforeEach(() => {
     mockResult = {

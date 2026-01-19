@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ConsoleResultPresenter } from '../presenters/ConsoleResultPresenter';
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
+import { SimulationResult } from '../../types/domain';
 import { SimulationResultMap } from '../services/ISimulationRunner';
 import { SimulationError } from '../../types/errors';
 
@@ -18,7 +18,7 @@ describe('ConsoleResultPresenter', () => {
 
   describe('displaySingleResult', () => {
     it('should display the map name and result', () => {
-      const result: ISimulationResult = {
+      const result: SimulationResult = {
         letters: ['A', 'B', 'C'],
         path: ['@', '-', 'A', '-', 'B', '-', 'C', '-', 'x'],
       };
@@ -33,7 +33,7 @@ describe('ConsoleResultPresenter', () => {
     });
 
     it('should handle empty letters array', () => {
-      const result: ISimulationResult = {
+      const result: SimulationResult = {
         letters: [],
         path: ['@', '-', 'x'],
       };

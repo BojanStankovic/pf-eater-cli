@@ -1,9 +1,9 @@
-import { ISimulationResult } from '../../core/data-structures/interfaces/ISimulationResult';
+import { SimulationResult } from '../../types/domain';
 import { SimulationResultMap } from '../services/ISimulationRunner';
 import { SimulationError } from '../../types/errors';
 
 export interface IResultPresenter {
-  displaySingleResult(mapName: string, result: ISimulationResult): void;
+  displaySingleResult(mapName: string, result: SimulationResult): void;
 
   displayAllResults(results: SimulationResultMap): void;
 

@@ -1,8 +1,7 @@
 import { injectable } from 'tsyringe';
 import { CellType } from '../types/enums';
 import { IMapValidator } from './IMapValidator';
-import { IMap } from '../core/data-structures/interfaces/IMap';
-import { ICell } from '../core/data-structures/interfaces/ICell';
+import { SimulationMap, Cell } from '../types/domain';
 import { Result, Ok, Err } from '../types/result';
 import { ValidationError, createValidationError } from '../types/errors';
 
@@ -47,7 +46,7 @@ const MapValidationRules = {
 
 @injectable()
 export class MapValidator implements IMapValidator {
-  validateRules(map: IMap): Result<true, ValidationError> {
+  validateRules(map: SimulationMap): Result<true, ValidationError> {
     const errors: string[] = [];
 
     const startError = this.validateStartRule(map.cells);
@@ -72,7 +71,7 @@ export class MapValidator implements IMapValidator {
     return Ok(true);
   }
 
-  private validateStartRule(mapCells: ICell[][]): string | null {
+  private validateStartRule(mapCells: Cell[][]): string | null {
     const startCount = mapCells.reduce(
       (acc, row) =>
         acc + row.filter((cell) => cell.type === CellType.Start).length,
@@ -87,7 +86,7 @@ export class MapValidator implements IMapValidator {
     return null;
   }
 
-  private validateEndRule(mapCells: ICell[][]): string | null {
+  private validateEndRule(mapCells: Cell[][]): string | null {
     const endCount = mapCells.reduce(
       (acc, row) =>
         acc + row.filter((cell) => cell.type === CellType.End).length,
@@ -99,7 +98,7 @@ export class MapValidator implements IMapValidator {
     return null;
   }
 
-  private validateAllowedCharactersRule(mapCells: ICell[][]): string | null {
+  private validateAllowedCharactersRule(mapCells: Cell[][]): string | null {
     if (
       mapCells.some((row) =>
         row.some(
