@@ -1,7 +1,7 @@
 import { Command } from 'commander';
-import { container } from '../di/container';
-import { SimulationRunner } from '../interfaces/SimulationRunner';
-import { ResultPresenter } from '../interfaces/ResultPresenter';
+import { container } from '@/di/container';
+import { SimulationRunner } from '@/interfaces/SimulationRunner';
+import { ResultPresenter } from '@/interfaces/ResultPresenter';
 
 interface EatCommandOptions {
   map?: string;

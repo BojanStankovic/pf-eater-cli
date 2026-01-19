@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatTable, TableRow } from '../utils/formatTable';
+import { formatTable, TableRow } from '@/utils/formatTable';
 
 describe('TableFormatter', () => {
   describe('formatTable', () => {

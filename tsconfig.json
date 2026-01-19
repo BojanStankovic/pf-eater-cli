@@ -16,6 +16,12 @@
     "outDir": "./dist",
     "rootDir": "./src",
 
+    // Path aliases
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+
     // Required for TSyringe decorators
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,

@@ -1,15 +1,15 @@
 import { inject } from 'tsyringe';
-import { SimulationMap, Coordinate, SimulationResult, Cell } from '../interfaces/domain';
-import { CellType } from '../types/enums';
-import { MapSolver } from '../interfaces/MapSolver';
+import { SimulationMap, Coordinate, SimulationResult, Cell } from '@/interfaces/domain';
+import { CellType } from '@/types/enums';
+import { MapSolver } from '@/interfaces/MapSolver';
 import { injectable } from 'tsyringe';
-import { MapGenerator } from '../interfaces/MapGenerator';
-import { Result, Ok, Err } from '../types/result';
+import { MapGenerator } from '@/interfaces/MapGenerator';
+import { Result, Ok, Err } from '@/types/result';
 import {
   SimulationError,
   createStuckError,
   createMapError,
-} from '../types/errors';
+} from '@/types/errors';
 
 @injectable()
 export class DefaultMapSolver implements MapSolver {

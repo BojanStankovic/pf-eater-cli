@@ -1,11 +1,11 @@
 import 'reflect-metadata';
 import { container } from 'tsyringe';
-import { DefaultMapValidator } from '../validation/DefaultMapValidator';
-import { DefaultFileLoader } from '../services/DefaultFileLoader';
-import { DefaultMapGenerator } from '../services/DefaultMapGenerator';
-import { DefaultMapSolver } from '../services/DefaultMapSolver';
-import { ConsoleResultPresenter } from '../services/ConsoleResultPresenter';
-import { DefaultSimulationRunner } from '../services/SimulationRunner';
+import { DefaultMapValidator } from '@/validation/DefaultMapValidator';
+import { DefaultFileLoader } from '@/services/DefaultFileLoader';
+import { DefaultMapGenerator } from '@/services/DefaultMapGenerator';
+import { DefaultMapSolver } from '@/services/DefaultMapSolver';
+import { ConsoleResultPresenter } from '@/services/ConsoleResultPresenter';
+import { DefaultSimulationRunner } from '@/services/SimulationRunner';
 
 /**
  * DI Container configuration

@@ -1,5 +1,5 @@
-import { container } from '../di/container';
-import { MapGenerator } from '../interfaces/MapGenerator';
+import { container } from '@/di/container';
+import { MapGenerator } from '@/interfaces/MapGenerator';
 
 async function main() {
   const mapGenerator = container.resolve<MapGenerator>('MapGenerator');

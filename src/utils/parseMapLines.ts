@@ -1,5 +1,5 @@
-import { SimulationMap, Cell } from '../interfaces/domain';
-import { CellType } from '../types/enums';
+import { SimulationMap, Cell } from '@/interfaces/domain';
+import { CellType } from '@/types/enums';
 
 /**
  * Parses a string array (lines of text) into an IMap structure

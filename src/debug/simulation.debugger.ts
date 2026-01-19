@@ -1,6 +1,6 @@
-import { container } from '../di/container';
-import { MapSolver } from '../interfaces/MapSolver';
-import { getMapFiles } from '../utils/fileSystemUtils';
+import { container } from '@/di/container';
+import { MapSolver } from '@/interfaces/MapSolver';
+import { getMapFiles } from '@/utils/fileSystemUtils';
 
 async function main() {
   const mapSolver = container.resolve<MapSolver>('MapSolver');

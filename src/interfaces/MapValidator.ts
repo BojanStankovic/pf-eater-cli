@@ -1,6 +1,6 @@
 import { SimulationMap } from './domain';
-import { Result } from '../types/result';
-import { ValidationError } from '../types/errors';
+import { Result } from '@/types/result';
+import { ValidationError } from '@/types/errors';
 
 /**
  * Interface for map validation

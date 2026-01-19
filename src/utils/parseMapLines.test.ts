@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parseMapLines } from './parseMapLines';
-import { CellType } from '../types/enums';
+import { CellType } from '@/types/enums';
 
 describe('parseMapLines', () => {
   it('should parse a valid map with start, end, letters, and paths', () => {
