@@ -1,7 +1,7 @@
 import { injectable } from 'tsyringe';
 import { CellType } from '../types/enums';
-import { IMapValidator } from './IMapValidator';
-import { SimulationMap, Cell } from '../types/domain';
+import { MapValidator } from '../interfaces/MapValidator';
+import { SimulationMap, Cell } from '../interfaces/domain';
 import { Result, Ok, Err } from '../types/result';
 import { ValidationError, createValidationError } from '../types/errors';
 
@@ -45,7 +45,7 @@ const MapValidationRules = {
 };
 
 @injectable()
-export class MapValidator implements IMapValidator {
+export class DefaultMapValidator implements MapValidator {
   validateRules(map: SimulationMap): Result<true, ValidationError> {
     const errors: string[] = [];
 

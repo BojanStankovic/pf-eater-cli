@@ -1,4 +1,4 @@
-import { SimulationMap, Cell } from '../types/domain';
+import { SimulationMap, Cell } from '../interfaces/domain';
 import { CellType } from '../types/enums';
 
 /**

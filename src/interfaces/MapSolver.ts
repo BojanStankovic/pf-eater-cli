@@ -1,11 +1,11 @@
-import { Coordinate, SimulationResult } from '../../types/domain';
-import { Result } from '../../types/result';
-import { SimulationError } from '../../types/errors';
+import { Coordinate, SimulationResult } from './domain';
+import { Result } from '../types/result';
+import { SimulationError } from '../types/errors';
 
 /**
  * Interface for map solver operations
  */
-export interface IMapSolver {
+export interface MapSolver {
   /**
    * Simulates the map and renders the simulation
    * @param mapFileName - The name of the map file to simulate

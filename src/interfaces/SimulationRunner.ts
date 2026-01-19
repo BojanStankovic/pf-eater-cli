@@ -1,13 +1,13 @@
-import { SimulationResult } from '../../types/domain';
-import { Result } from '../../types/result';
-import { SimulationError } from '../../types/errors';
+import { SimulationResult } from './domain';
+import { Result } from '../types/result';
+import { SimulationError } from '../types/errors';
 
 export type SimulationResultMap = Map<
   string,
   Result<SimulationResult, SimulationError>
 >;
 
-export interface ISimulationRunner {
+export interface SimulationRunner {
   runSingle(
     mapFileName: string,
     displaySimulation: boolean,

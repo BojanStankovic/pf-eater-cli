@@ -1,9 +1,9 @@
 import { inject } from 'tsyringe';
-import { SimulationMap, Coordinate, SimulationResult, Cell } from '../../types/domain';
+import { SimulationMap, Coordinate, SimulationResult, Cell } from '../../interfaces/domain';
 import { CellType } from '../../types/enums';
-import { IMapSolver } from './IMapSolver';
+import { MapSolver } from '../../interfaces/MapSolver';
 import { injectable } from 'tsyringe';
-import { IMapGenerator } from '../IMapGenerator';
+import { MapGenerator } from '../../interfaces/MapGenerator';
 import { Result, Ok, Err } from '../../types/result';
 import {
   SimulationError,
@@ -12,12 +12,12 @@ import {
 } from '../../types/errors';
 
 @injectable()
-export class MapSolver implements IMapSolver {
+export class DefaultMapSolver implements MapSolver {
   private stuckError: SimulationError | null = null;
   private stuckReason: string | undefined = undefined;
 
   constructor(
-    @inject('IMapGenerator') private readonly mapGenerator: IMapGenerator,
+    @inject('IMapGenerator') private readonly mapGenerator: MapGenerator,
     private simulationResult: SimulationResult = {
       letters: [],
       path: [],

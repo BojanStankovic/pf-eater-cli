@@ -1,21 +1,21 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi, beforeEach, Mock } from 'vitest';
-import { SimulationRunner } from '../services/SimulationRunner';
-import { IMapSolver } from '../../core/map-solver/IMapSolver';
-import { IResultPresenter } from '../presenters/IResultPresenter';
-import { SimulationResult } from '../../types/domain';
+import { DefaultSimulationRunner } from '../services/SimulationRunner';
+import { MapSolver } from '../../interfaces/MapSolver';
+import { ResultPresenter } from '../../interfaces/ResultPresenter';
+import { SimulationResult } from '../../interfaces/domain';
 import { Result } from '../../types/result';
 import { SimulationError } from '../../types/errors';
-import { SimulationResultMap } from '../services/ISimulationRunner';
+import { SimulationResultMap } from '../../interfaces/SimulationRunner';
 
 vi.mock('../../utils/fileSystemUtils', () => ({
   getMapFiles: vi.fn(() => ['map1.txt', 'map2.txt']),
 }));
 
 describe('SimulationRunner', () => {
-  let runner: SimulationRunner;
-  let mockMapSolver: IMapSolver;
-  let mockPresenter: IResultPresenter;
+  let runner: DefaultSimulationRunner;
+  let mockMapSolver: MapSolver;
+  let mockPresenter: ResultPresenter;
   let mockResult: SimulationResult;
   let mockSuccessResult: Result<SimulationResult, SimulationError>;
 
@@ -41,7 +41,7 @@ describe('SimulationRunner', () => {
       displayProgress: vi.fn(),
     };
 
-    runner = new SimulationRunner(mockMapSolver, mockPresenter);
+    runner = new DefaultSimulationRunner(mockMapSolver, mockPresenter);
   });
 
   describe('runSingle', () => {

@@ -1,11 +1,11 @@
-import { SimulationMap } from '../types/domain';
+import { SimulationMap } from './domain';
 import { Result } from '../types/result';
 import { FileError, ValidationError } from '../types/errors';
 
 /**
  * Interface for map generation operations
  */
-export interface IMapGenerator {
+export interface MapGenerator {
   /**
    * Generates a validated map from file content
    * @param fileName - The name of the map file to load

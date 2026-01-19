@@ -1,8 +1,8 @@
 import { container } from '../di/container';
-import { IMapGenerator } from '../core/IMapGenerator';
+import { MapGenerator } from '../interfaces/MapGenerator';
 
 async function main() {
-  const mapGenerator = container.resolve<IMapGenerator>('IMapGenerator');
+  const mapGenerator = container.resolve<MapGenerator>('IMapGenerator');
 
   try {
     const mapResult = await mapGenerator.generateMap('valid_map_01.txt');

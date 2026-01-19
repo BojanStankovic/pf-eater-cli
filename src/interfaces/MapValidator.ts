@@ -1,4 +1,4 @@
-import { SimulationMap } from '../types/domain';
+import { SimulationMap } from './domain';
 import { Result } from '../types/result';
 import { ValidationError } from '../types/errors';
 
@@ -6,7 +6,7 @@ import { ValidationError } from '../types/errors';
  * Interface for map validation
  * Used for dependency injection and testing
  */
-export interface IMapValidator {
+export interface MapValidator {
   /**
    * Validates a map against defined rules
    * @param map - The map to validate

@@ -1,17 +1,17 @@
 import { injectable, inject } from 'tsyringe';
-import { IMapGenerator } from './IMapGenerator';
-import { IFileLoader } from '../io/IFileLoader';
-import { IMapValidator } from '../validation/IMapValidator';
-import { SimulationMap } from '../types/domain';
+import { MapGenerator } from '../interfaces/MapGenerator';
+import { FileLoader } from '../interfaces/FileLoader';
+import { MapValidator } from '../interfaces/MapValidator';
+import { SimulationMap } from '../interfaces/domain';
 import { parseMapLines } from '../utils/mapParser';
 import { Result, Ok } from '../types/result';
 import { FileError, ValidationError } from '../types/errors';
 
 @injectable()
-export class MapGenerator implements IMapGenerator {
+export class DefaultMapGenerator implements MapGenerator {
   constructor(
-    @inject('IFileLoader') private readonly fileLoader: IFileLoader,
-    @inject('IMapValidator') private readonly mapValidator: IMapValidator,
+    @inject('IFileLoader') private readonly fileLoader: FileLoader,
+    @inject('IMapValidator') private readonly mapValidator: MapValidator,
   ) {}
 
   /**

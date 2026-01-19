@@ -1,10 +1,10 @@
 import 'reflect-metadata';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { CellType } from '../types/enums';
-import { IMapValidator } from './IMapValidator';
+import { MapValidator } from '../interfaces/MapValidator';
 import { container } from '../di/container';
 import { parseMapLines } from '../utils/mapParser';
-import { SimulationMap } from '../types/domain';
+import { SimulationMap } from '../interfaces/domain';
 
 /**
  * Helper function to convert 2D string arrays to IMap objects for testing
@@ -17,10 +17,10 @@ function createMapFromArray(stringArray: string[][]): SimulationMap {
 }
 
 describe('MapValidator', () => {
-  let validator: IMapValidator;
+  let validator: MapValidator;
 
   beforeEach(() => {
-    validator = container.resolve<IMapValidator>('IMapValidator');
+    validator = container.resolve<MapValidator>('IMapValidator');
   });
 
   describe('validateRules', () => {

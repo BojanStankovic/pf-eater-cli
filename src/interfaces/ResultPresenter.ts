@@ -1,8 +1,8 @@
-import { SimulationResult } from '../../types/domain';
-import { SimulationResultMap } from '../services/ISimulationRunner';
-import { SimulationError } from '../../types/errors';
+import { SimulationResult } from './domain';
+import { SimulationResultMap } from './SimulationRunner';
+import { SimulationError } from '../types/errors';
 
-export interface IResultPresenter {
+export interface ResultPresenter {
   displaySingleResult(mapName: string, result: SimulationResult): void;
 
   displayAllResults(results: SimulationResultMap): void;
