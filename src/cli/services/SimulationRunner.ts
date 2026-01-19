@@ -35,7 +35,6 @@ export class DefaultSimulationRunner implements SimulationRunner {
 
     for (let i = 0; i < mapFiles.length; i++) {
       const mapFile = mapFiles[i];
-      this.presenter.displayProgress(i + 1, mapFiles.length, mapFile);
 
       const result = await this.mapSolver.simulateWithoutDisplay(mapFile);
       results.set(mapFile, result);

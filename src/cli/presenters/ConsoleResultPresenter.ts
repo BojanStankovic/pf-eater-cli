@@ -58,8 +58,4 @@ export class ConsoleResultPresenter implements ResultPresenter {
     console.error(`Error [${error.type}]: ${mapName}`);
     console.error(`  ${getErrorMessage(error)}`);
   }
-
-  displayProgress(current: number, total: number, mapName: string): void {
-    console.log(`[${current}/${total}] Processing ${mapName}...`);
-  }
 }

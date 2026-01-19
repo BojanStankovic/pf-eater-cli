@@ -38,7 +38,6 @@ describe('SimulationRunner', () => {
       displaySingleResult: vi.fn(),
       displayAllResults: vi.fn(),
       displayError: vi.fn(),
-      displayProgress: vi.fn(),
     };
 
     runner = new DefaultSimulationRunner(mockMapSolver, mockPresenter);
@@ -110,21 +109,6 @@ describe('SimulationRunner', () => {
         'map2.txt',
       );
       expect(mockMapSolver.simulateWithoutDisplay).toHaveBeenCalledTimes(2);
-    });
-
-    it('should display progress for each map', async () => {
-      await runner.runAll();
-
-      expect(mockPresenter.displayProgress).toHaveBeenCalledWith(
-        1,
-        2,
-        'map1.txt',
-      );
-      expect(mockPresenter.displayProgress).toHaveBeenCalledWith(
-        2,
-        2,
-        'map2.txt',
-      );
     });
 
     it('should call presenter to display all results', async () => {

@@ -137,14 +137,4 @@ describe('ConsoleResultPresenter', () => {
       );
     });
   });
-
-  describe('displayProgress', () => {
-    it('should display progress information', () => {
-      presenter.displayProgress(3, 10, 'current-map.txt');
-
-      expect(consoleSpy).toHaveBeenCalledWith(
-        '[3/10] Processing current-map.txt...',
-      );
-    });
-  });
 });
