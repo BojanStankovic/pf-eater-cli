@@ -14,7 +14,7 @@ A TypeScript CLI application that follows a path of characters through ASCII map
 - [Architecture](#architecture)
 - [Libraries & Technology Choices](#libraries--technology-choices)
 - [Testing](#testing)
-- [Deployment](#deployment)
+- [Scripts Reference](#scripts-reference)
 
 ## Overview
 
@@ -248,30 +248,6 @@ pnpm test
 
 # Run specific test file
 pnpm test src/services/DefaultMapSolver.test.ts
-```
-
-## Deployment
-
-### Local Installation
-
-```bash
-# Build the project
-pnpm build
-
-# Link globally
-npm link
-
-# Now available as 'letter-eater' command
-letter-eater eat --help
-```
-
-### As a Project Dependency
-
-```bash
-npm install letter-eater-cli
-
-# Use via npx
-npx letter-eater eat --map valid_map_01.txt
 ```
 
 ## Scripts Reference
