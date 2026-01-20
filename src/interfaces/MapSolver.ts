@@ -1,6 +1,6 @@
-import { Coordinate, SimulationResult } from './domain';
-import { Result } from '@/types/result';
-import { SimulationError } from '@/types/errors';
+import { type Coordinate, type SimulationResult } from './domain';
+import { type Result } from '@/types/result';
+import { type SimulationError } from '@/types/errors';
 
 /**
  * Interface for map solver operations
@@ -12,7 +12,7 @@ export interface MapSolver {
    * @returns Result with simulation result, or SimulationError if failed
    */
   simulate(
-    mapFileName: string,
+    mapFileName: string
   ): Promise<Result<SimulationResult, SimulationError>>;
 
   /**
@@ -21,7 +21,7 @@ export interface MapSolver {
    * @returns Result with simulation result, or SimulationError if failed
    */
   simulateWithoutDisplay(
-    mapFileName: string,
+    mapFileName: string
   ): Promise<Result<SimulationResult, SimulationError>>;
 
   /**

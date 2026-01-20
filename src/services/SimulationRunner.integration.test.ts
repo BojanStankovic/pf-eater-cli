@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { container } from '@/di/container';
-import { SimulationRunner } from '@/interfaces/SimulationRunner';
+import { type SimulationRunner } from '@/interfaces/SimulationRunner';
 
 describe('SimulationRunner Integration', () => {
   let runner: SimulationRunner;
@@ -64,7 +64,7 @@ describe('SimulationRunner Integration', () => {
       await runner.runSingle('valid_map_01.txt', false);
 
       expect(consoleSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Simulation completed'),
+        expect.stringContaining('Simulation completed')
       );
     });
   });
@@ -105,7 +105,7 @@ describe('SimulationRunner Integration', () => {
       await runner.runAll();
 
       expect(consoleSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Simulation Results'),
+        expect.stringContaining('Simulation Results')
       );
     });
   });

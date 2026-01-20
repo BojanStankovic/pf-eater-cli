@@ -3,9 +3,7 @@ export interface TableColumn {
   width?: number;
 }
 
-export interface TableRow {
-  [key: string]: string;
-}
+export type TableRow = Record<string, string>;
 
 /**
  * Formats data into a table with borders and headers
@@ -32,7 +30,7 @@ export function formatTable(columns: TableColumn[], rows: TableRow[]): string {
 
 function calculateColumnWidths(
   columns: TableColumn[],
-  rows: TableRow[],
+  rows: TableRow[]
 ): Map<string, number> {
   const columnWidths = new Map<string, number>();
 
@@ -50,57 +48,57 @@ function calculateColumnWidths(
 
 function createTopBorder(
   columns: TableColumn[],
-  columnWidths: Map<string, number>,
+  columnWidths: Map<string, number>
 ): string {
   const segments = columns.map((col) => {
     const width = columnWidths.get(col.header) ?? col.header.length;
     return '─'.repeat(width + 2);
   });
-  return '┌' + segments.join('┬') + '┐';
+  return `┌${segments.join('┬')}┐`;
 }
 
 function createHeaderRow(
   columns: TableColumn[],
-  columnWidths: Map<string, number>,
+  columnWidths: Map<string, number>
 ): string {
   const cells = columns.map((col) => {
     const width = columnWidths.get(col.header) ?? col.header.length;
-    return ' ' + col.header.padEnd(width) + ' ';
+    return ` ${col.header.padEnd(width)} `;
   });
-  return '│' + cells.join('│') + '│';
+  return `│${cells.join('│')}│`;
 }
 
 function createHeaderSeparator(
   columns: TableColumn[],
-  columnWidths: Map<string, number>,
+  columnWidths: Map<string, number>
 ): string {
   const segments = columns.map((col) => {
     const width = columnWidths.get(col.header) ?? col.header.length;
     return '─'.repeat(width + 2);
   });
-  return '├' + segments.join('┼') + '┤';
+  return `├${segments.join('┼')}┤`;
 }
 
 function createDataRow(
   columns: TableColumn[],
   columnWidths: Map<string, number>,
-  row: TableRow,
+  row: TableRow
 ): string {
   const cells = columns.map((col) => {
     const width = columnWidths.get(col.header) ?? col.header.length;
     const value = row[col.header] ?? '';
-    return ' ' + value.padEnd(width) + ' ';
+    return ` ${value.padEnd(width)} `;
   });
-  return '│' + cells.join('│') + '│';
+  return `│${cells.join('│')}│`;
 }
 
 function createBottomBorder(
   columns: TableColumn[],
-  columnWidths: Map<string, number>,
+  columnWidths: Map<string, number>
 ): string {
   const segments = columns.map((col) => {
     const width = columnWidths.get(col.header) ?? col.header.length;
     return '─'.repeat(width + 2);
   });
-  return '└' + segments.join('┴') + '┘';
+  return `└${segments.join('┴')}┘`;
 }

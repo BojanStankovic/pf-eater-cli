@@ -6,7 +6,7 @@ async function main() {
 
   try {
     const mapResult = await mapGenerator.generateMap('valid_map_01.txt');
-    
+
     if (!mapResult.success) {
       console.error(mapResult.error);
       return;

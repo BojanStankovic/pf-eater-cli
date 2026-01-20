@@ -38,7 +38,7 @@ describe('CLI E2E', () => {
 
       expect(result.exitCode).toBe(1);
       expect(result.stderr).toContain(
-        'Either --map <fileName> or --all must be specified',
+        'Either --map <fileName> or --all must be specified'
       );
     }, 10000);
 
@@ -54,7 +54,7 @@ describe('CLI E2E', () => {
 
       expect(result.exitCode).toBe(1);
       expect(result.stderr).toContain(
-        'Display mode is only available for single map',
+        'Display mode is only available for single map'
       );
     }, 10000);
 

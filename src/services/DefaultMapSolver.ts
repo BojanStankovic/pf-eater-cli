@@ -1,5 +1,10 @@
 import { inject } from 'tsyringe';
-import { SimulationMap, Coordinate, SimulationResult, Cell } from '@/interfaces/domain';
+import {
+  SimulationMap,
+  Coordinate,
+  SimulationResult,
+  Cell,
+} from '@/interfaces/domain';
 import { CellType } from '@/types/enums';
 import { MapSolver } from '@/interfaces/MapSolver';
 import { injectable } from 'tsyringe';
@@ -24,18 +29,18 @@ export class DefaultMapSolver implements MapSolver {
     },
     private currentPosition: Coordinate = { x: -1, y: -1 },
     private previousPosition: Coordinate = { x: -1, y: -1 },
-    private isFinished: boolean = false,
+    private isFinished = false,
     private map: SimulationMap = {
       width: -1,
       height: -1,
       cells: [],
       start: { x: -1, y: -1 },
       end: { x: -1, y: -1 },
-    },
+    }
   ) {}
 
   public async simulate(
-    mapFileName: string,
+    mapFileName: string
   ): Promise<Result<SimulationResult, SimulationError>> {
     const initResult = await this.initialize(mapFileName);
     if (!initResult.success) {
@@ -57,7 +62,7 @@ export class DefaultMapSolver implements MapSolver {
   }
 
   public async simulateWithoutDisplay(
-    mapFileName: string,
+    mapFileName: string
   ): Promise<Result<SimulationResult, SimulationError>> {
     const initResult = await this.initialize(mapFileName);
     if (!initResult.success) {
@@ -84,7 +89,7 @@ export class DefaultMapSolver implements MapSolver {
   }
 
   private async initialize(
-    mapFileName: string,
+    mapFileName: string
   ): Promise<Result<SimulationResult, SimulationError>> {
     // Reset state for reusability
     this.simulationResult = { letters: [], path: [] };
@@ -111,7 +116,7 @@ export class DefaultMapSolver implements MapSolver {
       this.stuckError = createStuckError(
         this.currentPosition.x,
         this.currentPosition.y,
-        this.stuckReason,
+        this.stuckReason
       );
       return;
     }
@@ -146,7 +151,7 @@ export class DefaultMapSolver implements MapSolver {
         coord.x >= 0 &&
         coord.y >= 0 &&
         coord.x < this.map.width &&
-        coord.y < this.map.height,
+        coord.y < this.map.height
     );
 
     const validCandidates: Coordinate[] = [];
@@ -186,15 +191,15 @@ export class DefaultMapSolver implements MapSolver {
         // Currently moving vertically, must turn horizontally
         turnCandidates.push(
           ...validCandidates.filter(
-            (coordinate) => coordinate.y === this.currentPosition.y,
-          ),
+            (coordinate) => coordinate.y === this.currentPosition.y
+          )
         );
       } else if (this.previousPosition.y === this.currentPosition.y) {
         // Currently moving horizontally, must turn vertically
         turnCandidates.push(
           ...validCandidates.filter(
-            (coordinate) => coordinate.x === this.currentPosition.x,
-          ),
+            (coordinate) => coordinate.x === this.currentPosition.x
+          )
         );
       }
 
@@ -219,13 +224,13 @@ export class DefaultMapSolver implements MapSolver {
     if (this.previousPosition.x === this.currentPosition.x) {
       return (
         validCandidates.find(
-          (coordinate) => coordinate.x === this.currentPosition.x,
+          (coordinate) => coordinate.x === this.currentPosition.x
         ) ?? null
       );
     } else if (this.previousPosition.y === this.currentPosition.y) {
       return (
         validCandidates.find(
-          (coordinate) => coordinate.y === this.currentPosition.y,
+          (coordinate) => coordinate.y === this.currentPosition.y
         ) ?? null
       );
     }
@@ -264,8 +269,8 @@ export class DefaultMapSolver implements MapSolver {
   private render(): void {
     console.clear();
     const output = this.map.cells
-      .map((row, y) => {
-        return row
+      .map((row, y) =>
+        row
           .map((cell, x) => {
             if (x === this.currentPosition.x && y === this.currentPosition.y) {
               // TODO: Robot emoji shifts the whole map line to the right visually
@@ -273,8 +278,8 @@ export class DefaultMapSolver implements MapSolver {
             }
             return cell.type;
           })
-          .join('');
-      })
+          .join('')
+      )
       .join('\n');
     console.log('--------------------------------');
     if (this.simulationResult.letters.length <= 0) {
@@ -284,7 +289,7 @@ export class DefaultMapSolver implements MapSolver {
     }
     console.log(`Path traversed: ${this.simulationResult.path.join('')}`);
     console.log(
-      `Current Position: X=${this.currentPosition.x}, Y=${this.currentPosition.y}`,
+      `Current Position: X=${this.currentPosition.x}, Y=${this.currentPosition.y}`
     );
     console.log(output);
     console.log('--------------------------------');

@@ -75,7 +75,7 @@ export class DefaultMapValidator implements MapValidator {
     const startCount = mapCells.reduce(
       (acc, row) =>
         acc + row.filter((cell) => cell.type === CellType.Start).length,
-      0,
+      0
     );
     if (startCount < MapValidationRules.requiredStartCount) {
       return 'Missing start cell (@)';
@@ -90,7 +90,7 @@ export class DefaultMapValidator implements MapValidator {
     const endCount = mapCells.reduce(
       (acc, row) =>
         acc + row.filter((cell) => cell.type === CellType.End).length,
-      0,
+      0
     );
     if (endCount < MapValidationRules.requiredEndCount) {
       return 'Missing end cell (x)';
@@ -101,9 +101,7 @@ export class DefaultMapValidator implements MapValidator {
   private validateAllowedCharactersRule(mapCells: Cell[][]): string | null {
     if (
       mapCells.some((row) =>
-        row.some(
-          (cell) => !MapValidationRules.allowedChars.includes(cell.type),
-        ),
+        row.some((cell) => !MapValidationRules.allowedChars.includes(cell.type))
       )
     ) {
       return 'Invalid characters';

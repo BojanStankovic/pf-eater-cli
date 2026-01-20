@@ -11,14 +11,14 @@ import { FileError, ValidationError } from '@/types/errors';
 export class DefaultMapGenerator implements MapGenerator {
   constructor(
     @inject('FileLoader') private readonly fileLoader: FileLoader,
-    @inject('MapValidator') private readonly mapValidator: MapValidator,
+    @inject('MapValidator') private readonly mapValidator: MapValidator
   ) {}
 
   /**
    * Generates and validates maps from the content of a loaded txt file
    */
   async generateMap(
-    fileName: string,
+    fileName: string
   ): Promise<Result<SimulationMap, FileError | ValidationError>> {
     // Load file content
     const fileResult = await this.fileLoader.loadFile(fileName);

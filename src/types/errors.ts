@@ -3,11 +3,11 @@ export type FileError =
   | { type: 'FILE_EMPTY'; fileName: string; message: string }
   | { type: 'INVALID_FILE_TYPE'; fileName: string; message: string };
 
-export type ValidationError = {
+export interface ValidationError {
   type: 'VALIDATION_ERROR';
   details: string[];
   message: string;
-};
+}
 
 export type SimulationError =
   | { type: 'STUCK'; position: { x: number; y: number }; message: string }
@@ -42,7 +42,7 @@ export const createValidationError = (details: string[]): ValidationError => ({
 export const createStuckError = (
   x: number,
   y: number,
-  reason?: string,
+  reason?: string
 ): SimulationError => ({
   type: 'STUCK',
   position: { x, y },
@@ -52,13 +52,11 @@ export const createStuckError = (
 });
 
 export const createMapError = (
-  error: FileError | ValidationError,
+  error: FileError | ValidationError
 ): SimulationError => ({
   type: 'MAP_ERROR',
   error,
   message: error.message,
 });
 
-export const getErrorMessage = (error: AppError): string => {
-  return error.message;
-};
+export const getErrorMessage = (error: AppError): string => error.message;

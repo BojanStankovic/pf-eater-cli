@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateOptions, EatCommandOptions } from './eatCommand';
+import { validateOptions, type EatCommandOptions } from './eatCommand';
 
 describe('eatCommand', () => {
   describe('validateOptions', () => {

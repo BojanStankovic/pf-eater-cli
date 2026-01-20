@@ -51,8 +51,8 @@ export class ConsoleResultPresenter implements ResultPresenter {
           { header: 'Path' },
           { header: 'Status' },
         ],
-        rows,
-      ),
+        rows
+      )
     );
     console.log(`\nSummary: ${successCount} succeeded, ${failureCount} failed`);
   }
