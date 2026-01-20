@@ -14,9 +14,6 @@
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
-  "bin": {
-    "letter-eater": "./dist/index.js"
-  },
   "keywords": [],
   "author": "",
   "license": "ISC",

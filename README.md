@@ -69,16 +69,7 @@ git clone https://github.com/BojanStankovic/pf-eater-cli.git
 pnpm install
 
 # Run the program using one of the allowed flag combinations (see further below)
-pnpm dev eat <\flags and attributes as needed\>
-```
-
-### Global Installation (Optional)
-
-After building, you can install the CLI globally:
-
-```bash
-npm link
-# Now you can use 'letter-eater' command anywhere
+pnpm dev eat --map valid_map_01.txt
 ```
 
 ## Configuration
@@ -103,13 +94,8 @@ pnpm dev eat --map valid_map_01.txt --display
 After building:
 
 ```bash
+pnpm build
 node dist/index.js eat --map valid_map_01.txt
-```
-
-Or if installed globally:
-
-```bash
-letter-eater eat --map valid_map_01.txt
 ```
 
 ## CLI Commands
