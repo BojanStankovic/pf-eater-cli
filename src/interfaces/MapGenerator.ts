@@ -1,6 +1,6 @@
-import { SimulationMap } from './domain';
-import { Result } from '@/types/result';
-import { FileError, ValidationError } from '@/types/errors';
+import { type SimulationMap } from './domain';
+import { type Result } from '@/types/result';
+import { type FileError, type ValidationError } from '@/types/errors';
 
 /**
  * Interface for map generation operations

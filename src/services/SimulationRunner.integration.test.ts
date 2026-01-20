@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { container } from '@/di/container';
-import { SimulationRunner } from '@/interfaces/SimulationRunner';
+import { type SimulationRunner } from '@/interfaces/SimulationRunner';
 
 describe('SimulationRunner Integration', () => {
   let runner: SimulationRunner;

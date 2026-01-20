@@ -1,5 +1,5 @@
-import { Result } from '@/types/result';
-import { FileError } from '@/types/errors';
+import { type Result } from '@/types/result';
+import { type FileError } from '@/types/errors';
 
 /**
  * Interface for file loading operations

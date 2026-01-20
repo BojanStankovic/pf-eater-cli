@@ -1,4 +1,4 @@
-import { SimulationMap, Cell } from '@/interfaces/domain';
+import { type SimulationMap, type Cell } from '@/interfaces/domain';
 import { CellType } from '@/types/enums';
 
 /**
@@ -17,7 +17,7 @@ export function parseMapLines(lines: string[]): SimulationMap {
           ({
             coord: { x: -1, y: -1 },
             type: char as CellType,
-            isLetter: char.match(/[A-Z]/) !== null,
+            isLetter: (/[A-Z]/.exec(char)) !== null,
             isVisited: false,
           }) as Cell,
       ),

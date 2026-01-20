@@ -1,6 +1,6 @@
-import { SimulationResult } from './domain';
-import { Result } from '@/types/result';
-import { SimulationError } from '@/types/errors';
+import { type SimulationResult } from './domain';
+import { type Result } from '@/types/result';
+import { type SimulationError } from '@/types/errors';
 
 export type SimulationResultMap = Map<
   string,

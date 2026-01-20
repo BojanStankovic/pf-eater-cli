@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ConsoleResultPresenter } from './ConsoleResultPresenter';
-import { SimulationResult } from '@/interfaces/domain';
-import { SimulationResultMap } from '@/interfaces/SimulationRunner';
-import { SimulationError } from '@/types/errors';
+import { type SimulationResult } from '@/interfaces/domain';
+import { type SimulationResultMap } from '@/interfaces/SimulationRunner';
+import { type SimulationError } from '@/types/errors';
 
 describe('ConsoleResultPresenter', () => {
   let presenter: ConsoleResultPresenter;

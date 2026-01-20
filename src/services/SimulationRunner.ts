@@ -33,9 +33,7 @@ export class DefaultSimulationRunner implements SimulationRunner {
     const mapFiles = getMapFiles();
     const results: SimulationResultMap = new Map();
 
-    for (let i = 0; i < mapFiles.length; i++) {
-      const mapFile = mapFiles[i];
-
+    for (const mapFile of mapFiles) {
       const result = await this.mapSolver.simulateWithoutDisplay(mapFile);
       results.set(mapFile, result);
     }

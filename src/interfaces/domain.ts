@@ -1,4 +1,4 @@
-import { CellType } from '@/types/enums';
+import type { CellType } from '@/types/enums';
 
 export interface Coordinate {
   x: number;

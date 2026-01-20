@@ -1,7 +1,7 @@
 import 'reflect-metadata';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { container } from '@/di/container';
-import { MapSolver } from '@/interfaces/MapSolver';
+import { type MapSolver } from '@/interfaces/MapSolver';
 
 describe('MapSolver', () => {
   let solver: MapSolver;

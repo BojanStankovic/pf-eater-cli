@@ -1,6 +1,6 @@
-import { SimulationResult } from './domain';
-import { SimulationResultMap } from './SimulationRunner';
-import { SimulationError } from '@/types/errors';
+import { type SimulationResult } from './domain';
+import { type SimulationResultMap } from './SimulationRunner';
+import { type SimulationError } from '@/types/errors';
 
 export interface ResultPresenter {
   displaySingleResult(mapName: string, result: SimulationResult): void;

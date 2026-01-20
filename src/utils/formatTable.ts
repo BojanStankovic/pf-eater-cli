@@ -3,9 +3,7 @@ export interface TableColumn {
   width?: number;
 }
 
-export interface TableRow {
-  [key: string]: string;
-}
+export type TableRow = Record<string, string>;
 
 /**
  * Formats data into a table with borders and headers
@@ -56,7 +54,7 @@ function createTopBorder(
     const width = columnWidths.get(col.header) ?? col.header.length;
     return '─'.repeat(width + 2);
   });
-  return '┌' + segments.join('┬') + '┐';
+  return `┌${  segments.join('┬')  }┐`;
 }
 
 function createHeaderRow(
@@ -65,9 +63,9 @@ function createHeaderRow(
 ): string {
   const cells = columns.map((col) => {
     const width = columnWidths.get(col.header) ?? col.header.length;
-    return ' ' + col.header.padEnd(width) + ' ';
+    return ` ${  col.header.padEnd(width)  } `;
   });
-  return '│' + cells.join('│') + '│';
+  return `│${  cells.join('│')  }│`;
 }
 
 function createHeaderSeparator(
@@ -78,7 +76,7 @@ function createHeaderSeparator(
     const width = columnWidths.get(col.header) ?? col.header.length;
     return '─'.repeat(width + 2);
   });
-  return '├' + segments.join('┼') + '┤';
+  return `├${  segments.join('┼')  }┤`;
 }
 
 function createDataRow(
@@ -89,9 +87,9 @@ function createDataRow(
   const cells = columns.map((col) => {
     const width = columnWidths.get(col.header) ?? col.header.length;
     const value = row[col.header] ?? '';
-    return ' ' + value.padEnd(width) + ' ';
+    return ` ${  value.padEnd(width)  } `;
   });
-  return '│' + cells.join('│') + '│';
+  return `│${  cells.join('│')  }│`;
 }
 
 function createBottomBorder(
@@ -102,5 +100,5 @@ function createBottomBorder(
     const width = columnWidths.get(col.header) ?? col.header.length;
     return '─'.repeat(width + 2);
   });
-  return '└' + segments.join('┴') + '┘';
+  return `└${  segments.join('┴')  }┘`;
 }

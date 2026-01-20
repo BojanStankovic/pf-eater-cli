@@ -1,8 +1,8 @@
 import 'reflect-metadata';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { DefaultMapGenerator } from './DefaultMapGenerator';
-import { FileLoader } from '@/interfaces/FileLoader';
-import { MapValidator } from '@/interfaces/MapValidator';
+import { type FileLoader } from '@/interfaces/FileLoader';
+import { type MapValidator } from '@/interfaces/MapValidator';
 import { Ok, Err } from '@/types/result';
 import {
   createFileNotFoundError,

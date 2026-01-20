@@ -24,7 +24,7 @@ export class DefaultMapSolver implements MapSolver {
     },
     private currentPosition: Coordinate = { x: -1, y: -1 },
     private previousPosition: Coordinate = { x: -1, y: -1 },
-    private isFinished: boolean = false,
+    private isFinished = false,
     private map: SimulationMap = {
       width: -1,
       height: -1,
@@ -264,8 +264,7 @@ export class DefaultMapSolver implements MapSolver {
   private render(): void {
     console.clear();
     const output = this.map.cells
-      .map((row, y) => {
-        return row
+      .map((row, y) => row
           .map((cell, x) => {
             if (x === this.currentPosition.x && y === this.currentPosition.y) {
               // TODO: Robot emoji shifts the whole map line to the right visually
@@ -273,8 +272,7 @@ export class DefaultMapSolver implements MapSolver {
             }
             return cell.type;
           })
-          .join('');
-      })
+          .join(''))
       .join('\n');
     console.log('--------------------------------');
     if (this.simulationResult.letters.length <= 0) {
