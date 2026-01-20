@@ -55,7 +55,7 @@ describe('SimulationRunner', () => {
       await runner.runSingle('test.txt', false);
 
       expect(mockMapSolver.simulateWithoutDisplay).toHaveBeenCalledWith(
-        'test.txt',
+        'test.txt'
       );
       expect(mockMapSolver.simulate).not.toHaveBeenCalled();
     });
@@ -65,7 +65,7 @@ describe('SimulationRunner', () => {
 
       expect(mockPresenter.displaySingleResult).toHaveBeenCalledWith(
         'test.txt',
-        mockResult,
+        mockResult
       );
     });
 
@@ -103,10 +103,10 @@ describe('SimulationRunner', () => {
       await runner.runAll();
 
       expect(mockMapSolver.simulateWithoutDisplay).toHaveBeenCalledWith(
-        'map1.txt',
+        'map1.txt'
       );
       expect(mockMapSolver.simulateWithoutDisplay).toHaveBeenCalledWith(
-        'map2.txt',
+        'map2.txt'
       );
       expect(mockMapSolver.simulateWithoutDisplay).toHaveBeenCalledTimes(2);
     });

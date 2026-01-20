@@ -32,7 +32,7 @@ export class DefaultFileLoader implements FileLoader {
     }
 
     const projectRoot = findProjectRoot(
-      dirname(fileURLToPath(import.meta.url)),
+      dirname(fileURLToPath(import.meta.url))
     );
     const filePath = path.join(projectRoot, 'maps', fileName);
     if (!existsSync(filePath)) {

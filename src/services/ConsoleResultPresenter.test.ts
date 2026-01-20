@@ -26,7 +26,7 @@ describe('ConsoleResultPresenter', () => {
       presenter.displaySingleResult('test-map.txt', result);
 
       expect(consoleSpy).toHaveBeenCalledWith(
-        'Simulation completed for: test-map.txt',
+        'Simulation completed for: test-map.txt'
       );
       expect(consoleSpy).toHaveBeenCalledWith('Letters collected: ABC');
       expect(consoleSpy).toHaveBeenCalledWith('Path taken: @-A-B-C-x');
@@ -61,14 +61,14 @@ describe('ConsoleResultPresenter', () => {
       expect(consoleSpy).toHaveBeenCalledWith('\nSimulation Results:');
       expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Map'));
       expect(consoleSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Letters'),
+        expect.stringContaining('Letters')
       );
       expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Path'));
       expect(consoleSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Status'),
+        expect.stringContaining('Status')
       );
       expect(consoleSpy).toHaveBeenCalledWith(
-        '\nSummary: 2 succeeded, 0 failed',
+        '\nSummary: 2 succeeded, 0 failed'
       );
     });
 
@@ -78,7 +78,7 @@ describe('ConsoleResultPresenter', () => {
       presenter.displayAllResults(results);
 
       expect(consoleSpy).toHaveBeenCalledWith(
-        '\nSummary: 0 succeeded, 0 failed',
+        '\nSummary: 0 succeeded, 0 failed'
       );
     });
 
@@ -100,7 +100,7 @@ describe('ConsoleResultPresenter', () => {
       presenter.displayAllResults(results);
 
       expect(consoleSpy).toHaveBeenCalledWith(
-        '\nSummary: 1 succeeded, 1 failed',
+        '\nSummary: 1 succeeded, 1 failed'
       );
     });
   });
@@ -115,7 +115,9 @@ describe('ConsoleResultPresenter', () => {
 
       presenter.displayError('test-map.txt', error);
 
-      expect(consoleErrorSpy).toHaveBeenCalledWith('Error [STUCK]: test-map.txt');
+      expect(consoleErrorSpy).toHaveBeenCalledWith(
+        'Error [STUCK]: test-map.txt'
+      );
       expect(consoleErrorSpy).toHaveBeenCalledWith('  Stuck at [3, 5]');
     });
 
@@ -133,7 +135,7 @@ describe('ConsoleResultPresenter', () => {
       presenter.displayError('invalid-map.txt', error);
 
       expect(consoleErrorSpy).toHaveBeenCalledWith(
-        'Error [MAP_ERROR]: invalid-map.txt',
+        'Error [MAP_ERROR]: invalid-map.txt'
       );
     });
   });

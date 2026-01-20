@@ -30,12 +30,12 @@ export function findProjectRoot(startingDirectory: string): string {
   while (!existsSync(join(currentDirectory, 'package.json'))) {
     if (depth >= MAX_TRAVERSAL_DEPTH) {
       throw new Error(
-        `Could not find project root (reached maximum traversal depth of ${MAX_TRAVERSAL_DEPTH})`,
+        `Could not find project root (reached maximum traversal depth of ${MAX_TRAVERSAL_DEPTH})`
       );
     }
 
     const parentDirectoryOfCurrentDirectory = normalizePath(
-      dirname(currentDirectory),
+      dirname(currentDirectory)
     );
 
     // If the parent directory of the current directory is the same as the current directory,
@@ -53,6 +53,6 @@ export function findProjectRoot(startingDirectory: string): string {
 
 export function getMapFiles(): string[] {
   return readdirSync(path.join(findProjectRoot(process.cwd()), 'maps')).filter(
-    (file) => path.extname(file) === '.txt',
+    (file) => path.extname(file) === '.txt'
   );
 }

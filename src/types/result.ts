@@ -12,8 +12,10 @@ export const Err = <T, E>(error: E): Result<T, E> => ({
   error,
 });
 
-export const isOk = <T, E>(result: Result<T, E>): result is { success: true; value: T } =>
-  result.success;
+export const isOk = <T, E>(
+  result: Result<T, E>
+): result is { success: true; value: T } => result.success;
 
-export const isErr = <T, E>(result: Result<T, E>): result is { success: false; error: E } =>
-  !result.success;
+export const isErr = <T, E>(
+  result: Result<T, E>
+): result is { success: false; error: E } => !result.success;

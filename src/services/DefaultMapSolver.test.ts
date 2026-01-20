@@ -28,7 +28,9 @@ describe('MapSolver', () => {
         expect(result.success).toBe(true);
         if (result.success) {
           expect(result.value.letters.join('')).toBe('ABCD');
-          expect(result.value.path.join('')).toBe('@|A+---B--+|+--C-+|-||+---D--+|x');
+          expect(result.value.path.join('')).toBe(
+            '@|A+---B--+|+--C-+|-||+---D--+|x'
+          );
         }
       });
 
@@ -48,7 +50,9 @@ describe('MapSolver', () => {
         expect(result.success).toBe(true);
         if (result.success) {
           expect(result.value.letters.join('')).toBe('GOONIES');
-          expect(result.value.path.join('')).toBe('@-G-O-+|+-+|O||+-O-N-+|I|+-+|+-I-+|ES|x');
+          expect(result.value.path.join('')).toBe(
+            '@-G-O-+|+-+|O||+-O-N-+|I|+-+|+-I-+|ES|x'
+          );
         }
       });
 
@@ -75,7 +79,8 @@ describe('MapSolver', () => {
 
     describe('Invalid Maps', () => {
       it('should return error for missing start character (invalid_map_01.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_01.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_01.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -84,7 +89,8 @@ describe('MapSolver', () => {
       });
 
       it('should return error for missing end character (invalid_map_02.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_02.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_02.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -93,7 +99,8 @@ describe('MapSolver', () => {
       });
 
       it('should return error for multiple starts - inline (invalid_map_03.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_03.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_03.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -102,7 +109,8 @@ describe('MapSolver', () => {
       });
 
       it('should return error for multiple starts - separate (invalid_map_04.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_04.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_04.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -111,7 +119,8 @@ describe('MapSolver', () => {
       });
 
       it('should return error for multiple starts (invalid_map_05.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_05.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_05.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -120,7 +129,8 @@ describe('MapSolver', () => {
       });
 
       it('should return error for fork in path (invalid_map_06.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_06.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_06.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -131,7 +141,8 @@ describe('MapSolver', () => {
       });
 
       it('should return error for broken path (invalid_map_07.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_07.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_07.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -140,7 +151,8 @@ describe('MapSolver', () => {
       });
 
       it('should return error for multiple starting paths (invalid_map_08.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_08.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_08.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -150,7 +162,8 @@ describe('MapSolver', () => {
       });
 
       it('should return error for fake turn (invalid_map_09.txt)', async () => {
-        const result = await solver.simulateWithoutDisplay('invalid_map_09.txt');
+        const result =
+          await solver.simulateWithoutDisplay('invalid_map_09.txt');
 
         expect(result.success).toBe(false);
         if (!result.success) {
@@ -161,7 +174,9 @@ describe('MapSolver', () => {
 
     describe('Edge Cases', () => {
       it('should handle file not found error gracefully', async () => {
-        const result = await solver.simulateWithoutDisplay('nonexistent_map.txt');
+        const result = await solver.simulateWithoutDisplay(
+          'nonexistent_map.txt'
+        );
 
         expect(result.success).toBe(false);
         if (!result.success) {

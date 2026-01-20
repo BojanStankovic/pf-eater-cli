@@ -64,7 +64,7 @@ describe('SimulationRunner Integration', () => {
       await runner.runSingle('valid_map_01.txt', false);
 
       expect(consoleSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Simulation completed'),
+        expect.stringContaining('Simulation completed')
       );
     });
   });
@@ -105,7 +105,7 @@ describe('SimulationRunner Integration', () => {
       await runner.runAll();
 
       expect(consoleSpy).toHaveBeenCalledWith(
-        expect.stringContaining('Simulation Results'),
+        expect.stringContaining('Simulation Results')
       );
     });
   });

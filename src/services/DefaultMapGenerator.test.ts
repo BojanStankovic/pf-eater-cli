@@ -4,10 +4,7 @@ import { DefaultMapGenerator } from './DefaultMapGenerator';
 import { type FileLoader } from '@/interfaces/FileLoader';
 import { type MapValidator } from '@/interfaces/MapValidator';
 import { Ok, Err } from '@/types/result';
-import {
-  createFileNotFoundError,
-  createValidationError,
-} from '@/types/errors';
+import { createFileNotFoundError, createValidationError } from '@/types/errors';
 
 describe('DefaultMapGenerator', () => {
   let generator: DefaultMapGenerator;
@@ -46,7 +43,7 @@ describe('DefaultMapGenerator', () => {
 
       const validationError = createValidationError(['Missing end cell (x)']);
       vi.mocked(mockMapValidator.validateRules).mockReturnValue(
-        Err(validationError),
+        Err(validationError)
       );
 
       const result = await generator.generateMap('invalid.txt');
@@ -61,7 +58,7 @@ describe('DefaultMapGenerator', () => {
       const fileContent = '@-x';
       vi.mocked(mockFileLoader.loadFile).mockResolvedValue(Ok(fileContent));
       vi.mocked(mockMapValidator.validateRules).mockReturnValue(
-        Ok(undefined as never),
+        Ok(undefined as never)
       );
 
       const result = await generator.generateMap('valid.txt');
@@ -76,10 +73,10 @@ describe('DefaultMapGenerator', () => {
     it('should sanitize CRLF to LF in file content', async () => {
       const fileContentWithCRLF = '@-A\r\n|\r\nx';
       vi.mocked(mockFileLoader.loadFile).mockResolvedValue(
-        Ok(fileContentWithCRLF),
+        Ok(fileContentWithCRLF)
       );
       vi.mocked(mockMapValidator.validateRules).mockReturnValue(
-        Ok(undefined as never),
+        Ok(undefined as never)
       );
 
       const result = await generator.generateMap('crlf.txt');
@@ -95,7 +92,7 @@ describe('DefaultMapGenerator', () => {
       const fileContent = '@-A-x';
       vi.mocked(mockFileLoader.loadFile).mockResolvedValue(Ok(fileContent));
       vi.mocked(mockMapValidator.validateRules).mockReturnValue(
-        Ok(undefined as never),
+        Ok(undefined as never)
       );
 
       await generator.generateMap('test.txt');
@@ -106,13 +103,13 @@ describe('DefaultMapGenerator', () => {
           height: 1,
           start: { x: 0, y: 0 },
           end: { x: 4, y: 0 },
-        }),
+        })
       );
     });
 
     it('should call fileLoader with correct filename', async () => {
       vi.mocked(mockFileLoader.loadFile).mockResolvedValue(
-        Err(createFileNotFoundError('mymap.txt')),
+        Err(createFileNotFoundError('mymap.txt'))
       );
 
       await generator.generateMap('mymap.txt');

@@ -10,7 +10,7 @@ export type SimulationResultMap = Map<
 export interface SimulationRunner {
   runSingle(
     mapFileName: string,
-    displaySimulation: boolean,
+    displaySimulation: boolean
   ): Promise<Result<SimulationResult, SimulationError>>;
 
   runAll(): Promise<SimulationResultMap>;

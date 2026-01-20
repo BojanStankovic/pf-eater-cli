@@ -42,7 +42,7 @@ export const createValidationError = (details: string[]): ValidationError => ({
 export const createStuckError = (
   x: number,
   y: number,
-  reason?: string,
+  reason?: string
 ): SimulationError => ({
   type: 'STUCK',
   position: { x, y },
@@ -52,7 +52,7 @@ export const createStuckError = (
 });
 
 export const createMapError = (
-  error: FileError | ValidationError,
+  error: FileError | ValidationError
 ): SimulationError => ({
   type: 'MAP_ERROR',
   error,

@@ -95,7 +95,7 @@ describe('DefaultFileLoader', () => {
 
       expect(mockReadFile).toHaveBeenCalledWith(
         expect.stringContaining('test.txt'),
-        'utf-8',
+        'utf-8'
       );
     });
   });

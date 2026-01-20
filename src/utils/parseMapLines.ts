@@ -17,10 +17,10 @@ export function parseMapLines(lines: string[]): SimulationMap {
           ({
             coord: { x: -1, y: -1 },
             type: char as CellType,
-            isLetter: (/[A-Z]/.exec(char)) !== null,
+            isLetter: /[A-Z]/.exec(char) !== null,
             isVisited: false,
-          }) as Cell,
-      ),
+          }) as Cell
+      )
     ),
     start: { x: -1, y: -1 },
     end: { x: -1, y: -1 },

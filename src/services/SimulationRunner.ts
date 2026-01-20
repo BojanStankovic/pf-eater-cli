@@ -1,5 +1,8 @@
 import { inject, injectable } from 'tsyringe';
-import { SimulationRunner, SimulationResultMap } from '@/interfaces/SimulationRunner';
+import {
+  SimulationRunner,
+  SimulationResultMap,
+} from '@/interfaces/SimulationRunner';
 import { MapSolver } from '@/interfaces/MapSolver';
 import { ResultPresenter } from '@/interfaces/ResultPresenter';
 import { SimulationResult } from '@/interfaces/domain';
@@ -11,12 +14,12 @@ import { SimulationError } from '@/types/errors';
 export class DefaultSimulationRunner implements SimulationRunner {
   constructor(
     @inject('MapSolver') private readonly mapSolver: MapSolver,
-    @inject('ResultPresenter') private readonly presenter: ResultPresenter,
+    @inject('ResultPresenter') private readonly presenter: ResultPresenter
   ) {}
 
   async runSingle(
     mapFileName: string,
-    displaySimulation: boolean,
+    displaySimulation: boolean
   ): Promise<Result<SimulationResult, SimulationError>> {
     const result = displaySimulation
       ? await this.mapSolver.simulate(mapFileName)

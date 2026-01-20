@@ -17,7 +17,8 @@ export function validateOptions(options: EatCommandOptions): ValidationResult {
   if (options.map && options.all) {
     return {
       valid: false,
-      error: 'Options --map and --all are mutually exclusive. Please use only one.',
+      error:
+        'Options --map and --all are mutually exclusive. Please use only one.',
     };
   }
 
@@ -45,7 +46,7 @@ export function createEatCommand(): Command {
     .option('-m, --map <fileName>', 'Name of the map file to simulate')
     .option(
       '-d, --display',
-      'Display the simulation visually (single map only)',
+      'Display the simulation visually (single map only)'
     )
     .option('-a, --all', 'Simulate all maps from the maps directory')
     .action(async (options: EatCommandOptions) => {
@@ -64,7 +65,7 @@ export function createEatCommand(): Command {
       } else if (options.map) {
         const result = await runner.runSingle(
           options.map,
-          options.display ?? false,
+          options.display ?? false
         );
 
         if (!result.success) {

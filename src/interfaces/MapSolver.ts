@@ -12,7 +12,7 @@ export interface MapSolver {
    * @returns Result with simulation result, or SimulationError if failed
    */
   simulate(
-    mapFileName: string,
+    mapFileName: string
   ): Promise<Result<SimulationResult, SimulationError>>;
 
   /**
@@ -21,7 +21,7 @@ export interface MapSolver {
    * @returns Result with simulation result, or SimulationError if failed
    */
   simulateWithoutDisplay(
-    mapFileName: string,
+    mapFileName: string
   ): Promise<Result<SimulationResult, SimulationError>>;
 
   /**

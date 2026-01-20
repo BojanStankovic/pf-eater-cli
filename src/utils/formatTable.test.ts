@@ -11,7 +11,7 @@ describe('TableFormatter', () => {
 
       const result = formatTable(
         [{ header: 'Name' }, { header: 'Value' }],
-        rows,
+        rows
       );
       const lines = result.split('\n');
 
@@ -40,7 +40,7 @@ describe('TableFormatter', () => {
 
       const result = formatTable(
         [{ header: 'Col1' }, { header: 'Col2' }],
-        rows,
+        rows
       );
       const lines = result.split('\n');
 
@@ -56,7 +56,7 @@ describe('TableFormatter', () => {
 
       const result = formatTable(
         [{ header: 'Name' }, { header: 'Value' }],
-        rows,
+        rows
       );
       const lines = result.split('\n');
 
@@ -71,7 +71,7 @@ describe('TableFormatter', () => {
           { header: 'A', width: 10 },
           { header: 'B', width: 15 },
         ],
-        rows,
+        rows
       );
       const lines = result.split('\n');
 
@@ -83,7 +83,7 @@ describe('TableFormatter', () => {
 
       const result = formatTable(
         [{ header: 'A', width: 3 }, { header: 'B' }],
-        rows,
+        rows
       );
       const lines = result.split('\n');
 
@@ -98,7 +98,7 @@ describe('TableFormatter', () => {
 
       const result = formatTable(
         [{ header: 'Map' }, { header: 'Letters' }, { header: 'Path' }],
-        rows,
+        rows
       );
       const lines = result.split('\n');
 

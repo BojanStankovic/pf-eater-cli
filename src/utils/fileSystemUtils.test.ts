@@ -26,7 +26,7 @@ describe('fileSystemUtils', () => {
 
       expect(result).toBe(resolve(startingDir));
       expect(mockExistsSync).toHaveBeenCalledWith(
-        join(resolve(startingDir), 'package.json'),
+        join(resolve(startingDir), 'package.json')
       );
     });
 
@@ -85,7 +85,7 @@ describe('fileSystemUtils', () => {
       mockExistsSync.mockReturnValue(false);
 
       expect(() => findProjectRoot(startingDir)).toThrow(
-        'Could not find project root (no package.json found)',
+        'Could not find project root (no package.json found)'
       );
     });
 
@@ -94,7 +94,7 @@ describe('fileSystemUtils', () => {
       mockExistsSync.mockReturnValue(false);
 
       expect(() => findProjectRoot(deepPath)).toThrow(
-        'Could not find project root (reached maximum traversal depth of 10)',
+        'Could not find project root (reached maximum traversal depth of 10)'
       );
     });
 
@@ -154,7 +154,9 @@ describe('fileSystemUtils', () => {
     });
 
     it('should return empty array for empty directory', () => {
-      mockReaddirSync.mockReturnValue([] as unknown as ReturnType<typeof readdirSync>);
+      mockReaddirSync.mockReturnValue(
+        [] as unknown as ReturnType<typeof readdirSync>
+      );
 
       const result = getMapFiles();
 
@@ -162,12 +164,14 @@ describe('fileSystemUtils', () => {
     });
 
     it('should read from maps directory in project root', () => {
-      mockReaddirSync.mockReturnValue([] as unknown as ReturnType<typeof readdirSync>);
+      mockReaddirSync.mockReturnValue(
+        [] as unknown as ReturnType<typeof readdirSync>
+      );
 
       getMapFiles();
 
       expect(mockReaddirSync).toHaveBeenCalledWith(
-        expect.stringMatching(/maps$/),
+        expect.stringMatching(/maps$/)
       );
     });
   });
