@@ -7,6 +7,7 @@ A TypeScript CLI application that follows a path of characters through ASCII map
 - [Overview](#overview)
 - [Features](#features)
 - [Installation](#installation)
+- [Configuration](#configuration)
 - [Usage](#usage)
 - [CLI Commands](#cli-commands)
 - [Map Format](#map-format)
@@ -14,7 +15,6 @@ A TypeScript CLI application that follows a path of characters through ASCII map
 - [Libraries & Technology Choices](#libraries--technology-choices)
 - [Testing](#testing)
 - [Deployment](#deployment)
-- [Project Structure](#project-structure)
 
 ## Overview
 
@@ -80,6 +80,13 @@ After building, you can install the CLI globally:
 npm link
 # Now you can use 'letter-eater' command anywhere
 ```
+
+## Configuration
+
+The project uses environment variables for configuration management. A `.env` file is included in the project root.
+
+**Note:** Normally we don't commit the `.env` file to the VCS, but since there is no sensitive information in the `.env` file, it is included in the repository since this is a demonstration project.
+All configuration values have sensible defaults and will work out of the box.
 
 ## Usage
 
@@ -223,6 +230,7 @@ Utilities
 | **[Commander.js](https://github.com/tj/commander.js)**               | CLI framework        | Provides declarative option parsing, help generation, and command structure with minimal boilerplate.                         |
 | **[TSyringe](https://github.com/microsoft/tsyringe)**                | Dependency Injection | Lightweight DI container. Enables constructor injection with decorators, making services easily testable and loosely coupled. |
 | **[reflect-metadata](https://github.com/rbuckton/reflect-metadata)** | Decorator metadata   | Required by TSyringe for runtime reflection of TypeScript decorators.                                                         |
+| **[dotenv](https://github.com/motdotla/dotenv)**                     | Environment config   | Loads environment variables from `.env` file, enabling centralized configuration management.                                  |
 
 ### Development Dependencies
 
