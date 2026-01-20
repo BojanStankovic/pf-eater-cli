@@ -1,8 +1,9 @@
 import { existsSync, readdirSync } from 'fs';
 import path, { dirname, join, resolve, normalize } from 'path';
+import { ENV_CONFIG } from '@/config/env';
 
 // Maximum depth to traverse (safety limit to prevent infinite loops)
-const MAX_TRAVERSAL_DEPTH = 10;
+const MAX_TRAVERSAL_DEPTH = ENV_CONFIG.MAX_TRAVERSAL_DEPTH_FOR_FOLDERS;
 
 /**
  * Normalizes and resolves a path to ensure consistent format across platforms.
