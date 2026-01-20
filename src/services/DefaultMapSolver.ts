@@ -1,4 +1,4 @@
-import { inject } from 'tsyringe';
+import { inject, injectable } from 'tsyringe';
 import {
   SimulationMap,
   Coordinate,
@@ -7,7 +7,6 @@ import {
 } from '@/interfaces/domain';
 import { CellType } from '@/types/enums';
 import { MapSolver } from '@/interfaces/MapSolver';
-import { injectable } from 'tsyringe';
 import { MapGenerator } from '@/interfaces/MapGenerator';
 import { Result, Ok, Err } from '@/types/result';
 import {
@@ -15,28 +14,46 @@ import {
   createStuckError,
   createMapError,
 } from '@/types/errors';
+import { ENV_CONFIG } from '@/config/env';
+
+const UNINITIALIZED_NUMBER_VALUE = -1;
+const DIRECTION_DELTAS = [
+  { dx: 0, dy: -1 }, // Up
+  { dx: 1, dy: 0 }, // Right
+  { dx: 0, dy: 1 }, // Down
+  { dx: -1, dy: 0 }, // Left
+] as const;
 
 @injectable()
 export class DefaultMapSolver implements MapSolver {
+  private simulationResult: SimulationResult = { letters: [], path: [] };
+  private currentPosition: Coordinate = {
+    x: UNINITIALIZED_NUMBER_VALUE,
+    y: UNINITIALIZED_NUMBER_VALUE,
+  };
+  private previousPosition: Coordinate = {
+    x: UNINITIALIZED_NUMBER_VALUE,
+    y: UNINITIALIZED_NUMBER_VALUE,
+  };
+  private isFinished = false;
   private stuckError: SimulationError | null = null;
   private stuckReason: string | undefined = undefined;
+  private map: SimulationMap = {
+    width: UNINITIALIZED_NUMBER_VALUE,
+    height: UNINITIALIZED_NUMBER_VALUE,
+    cells: [],
+    start: {
+      x: UNINITIALIZED_NUMBER_VALUE,
+      y: UNINITIALIZED_NUMBER_VALUE,
+    },
+    end: {
+      x: UNINITIALIZED_NUMBER_VALUE,
+      y: UNINITIALIZED_NUMBER_VALUE,
+    },
+  };
 
   constructor(
-    @inject('MapGenerator') private readonly mapGenerator: MapGenerator,
-    private simulationResult: SimulationResult = {
-      letters: [],
-      path: [],
-    },
-    private currentPosition: Coordinate = { x: -1, y: -1 },
-    private previousPosition: Coordinate = { x: -1, y: -1 },
-    private isFinished = false,
-    private map: SimulationMap = {
-      width: -1,
-      height: -1,
-      cells: [],
-      start: { x: -1, y: -1 },
-      end: { x: -1, y: -1 },
-    }
+    @inject('MapGenerator') private readonly mapGenerator: MapGenerator
   ) {}
 
   public async simulate(
@@ -49,7 +66,7 @@ export class DefaultMapSolver implements MapSolver {
 
     this.render();
     while (!this.isFinished && !this.stuckError) {
-      await this.sleep(100); // Slow down for visual effect
+      await this.sleep(ENV_CONFIG.RENDER_DELAY_MS);
       this.step();
       this.render();
     }
@@ -137,105 +154,81 @@ export class DefaultMapSolver implements MapSolver {
   }
 
   private findNextMove(): Coordinate | null {
-    const { x, y } = this.currentPosition;
-    // Look Up, Right, Down, Left!
-    // We can't have negative coordinates or coordinates greater than the map width or height,
-    // so we need to check for that and filter out the candidates that are outside the map boundaries
-    const allCandidates = [
-      { x, y: y - 1 }, // Up
-      { x: x + 1, y }, // Right
-      { x, y: y + 1 }, // Down
-      { x: x - 1, y }, // Left
-    ].filter(
-      (coord) =>
-        coord.x >= 0 &&
-        coord.y >= 0 &&
-        coord.x < this.map.width &&
-        coord.y < this.map.height
+    const validMoves = this.getAdjacentCoordinates().filter((coord) =>
+      this.isValidMove(coord)
     );
 
-    const validCandidates: Coordinate[] = [];
-    for (const candidate of allCandidates) {
-      const isValid = this.isValidMove(candidate);
-      if (isValid) {
-        validCandidates.push(candidate);
-      }
-    }
-
-    if (validCandidates.length === 0) {
+    if (validMoves.length === 0) {
       return null;
     }
 
-    // Out of the valid candidates, return the one that keeps the direction
-    // of the movement.
-    // Branching = ambiguous turn (unsolvable)
-    if (
-      this.currentPosition.x === this.map.start.x &&
-      this.currentPosition.y === this.map.start.y
-    ) {
-      if (validCandidates.length > 1) {
-        this.stuckReason = 'branching';
-        return null;
-      }
-      return validCandidates[0];
+    if (this.isAtStartPosition()) {
+      return this.handleStartPosition(validMoves);
     }
 
     const currentCell = this.getCellFromCoordinates(this.currentPosition);
-
-    // At an intersection, the robot MUST turn (cannot go straight)
     if (currentCell?.type === CellType.Turn) {
-      // Find candidates that represent a turn (perpendicular to current direction)
-      const turnCandidates: Coordinate[] = [];
-
-      if (this.previousPosition.x === this.currentPosition.x) {
-        // Currently moving vertically, must turn horizontally
-        turnCandidates.push(
-          ...validCandidates.filter(
-            (coordinate) => coordinate.y === this.currentPosition.y
-          )
-        );
-      } else if (this.previousPosition.y === this.currentPosition.y) {
-        // Currently moving horizontally, must turn vertically
-        turnCandidates.push(
-          ...validCandidates.filter(
-            (coordinate) => coordinate.x === this.currentPosition.x
-          )
-        );
-      }
-
-      // At the turn, there must be exactly ONE valid turn option
-      // Zero options = nowhere to turn (unsolvable)
-      // Branching = ambiguous turn (unsolvable)
-      if (turnCandidates.length === 0) {
-        return null;
-      }
-      if (turnCandidates.length > 1) {
-        this.stuckReason = 'branching';
-        return null;
-      }
-
-      return turnCandidates[0];
+      return this.handleTurnPosition(validMoves);
     }
 
-    if (validCandidates.length === 1) {
-      return validCandidates[0];
+    return this.continueInDirection(validMoves);
+  }
+
+  private isAtStartPosition(): boolean {
+    return (
+      this.currentPosition.x === this.map.start.x &&
+      this.currentPosition.y === this.map.start.y
+    );
+  }
+
+  private handleStartPosition(validMoves: Coordinate[]): Coordinate | null {
+    if (validMoves.length > 1) {
+      this.stuckReason = 'branching';
+      return null;
+    }
+    return validMoves[0];
+  }
+
+  private handleTurnPosition(validMoves: Coordinate[]): Coordinate | null {
+    const turnCandidates = this.isMovingVertically()
+      ? validMoves.filter((coord) => coord.y === this.currentPosition.y)
+      : validMoves.filter((coord) => coord.x === this.currentPosition.x);
+
+    if (turnCandidates.length === 0) {
+      return null;
+    }
+    if (turnCandidates.length > 1) {
+      this.stuckReason = 'branching';
+      return null;
+    }
+    return turnCandidates[0];
+  }
+
+  private continueInDirection(validMoves: Coordinate[]): Coordinate | null {
+    if (validMoves.length === 1) {
+      return validMoves[0];
     }
 
-    if (this.previousPosition.x === this.currentPosition.x) {
+    if (this.isMovingVertically()) {
       return (
-        validCandidates.find(
-          (coordinate) => coordinate.x === this.currentPosition.x
-        ) ?? null
+        validMoves.find((coord) => coord.x === this.currentPosition.x) ?? null
       );
-    } else if (this.previousPosition.y === this.currentPosition.y) {
+    }
+    if (this.isMovingHorizontally()) {
       return (
-        validCandidates.find(
-          (coordinate) => coordinate.y === this.currentPosition.y
-        ) ?? null
+        validMoves.find((coord) => coord.y === this.currentPosition.y) ?? null
       );
     }
 
     return null;
+  }
+
+  private isMovingVertically(): boolean {
+    return this.previousPosition.x === this.currentPosition.x;
+  }
+
+  private isMovingHorizontally(): boolean {
+    return this.previousPosition.y === this.currentPosition.y;
   }
 
   private isValidMove(cellCoord: Coordinate): boolean {
@@ -252,7 +245,7 @@ export class DefaultMapSolver implements MapSolver {
       return false;
     }
 
-    // Can move to Path, Food, Intersection or End.
+    // Can move to Path, Food, Turn or End.
     return (
       cell.type === CellType.HorizontalPath ||
       cell.type === CellType.VerticalPath ||
@@ -273,7 +266,7 @@ export class DefaultMapSolver implements MapSolver {
         row
           .map((cell, x) => {
             if (x === this.currentPosition.x && y === this.currentPosition.y) {
-              // TODO: Robot emoji shifts the whole map line to the right visually
+              // FIXME: Robot emoji visually shifts the whole line to the right
               return '🤖';
             }
             return cell.type;
@@ -297,5 +290,19 @@ export class DefaultMapSolver implements MapSolver {
 
   private sleep(ms: number): Promise<void> {
     return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  private getAdjacentCoordinates(): Coordinate[] {
+    const { x, y } = this.currentPosition;
+    return DIRECTION_DELTAS.map((delta) => ({
+      x: x + delta.dx,
+      y: y + delta.dy,
+    })).filter(
+      (coord) =>
+        coord.x >= 0 &&
+        coord.y >= 0 &&
+        coord.x < this.map.width &&
+        coord.y < this.map.height
+    );
   }
 }
